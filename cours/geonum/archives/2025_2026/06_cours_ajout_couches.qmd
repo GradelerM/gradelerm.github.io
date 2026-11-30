@@ -5,13 +5,13 @@ format: html
 
 ## Objectifs de la session
 
--   Ajouter des couches à ma carte (WMS, WFS, GeoJSON)
+- Ajouter des couches à ma carte (WMS, WFS, GeoJSON)
 
--   Les fonctions de base pour ajouter les couches : `map.addLayer()` et ses dérivés
+- Les fonctions de base pour ajouter les couches : `map.addLayer()` et ses dérivés
 
--   Styliser mes couches
+- Styliser mes couches
 
--   Ajouter une légende
+- Ajouter une légende
 
 ## Supports
 
@@ -29,9 +29,9 @@ N’oubliez pas de créer une nouvelle branche git sur laquelle travailler ! Si
 
 Vous avez une impression de déjà-vu ? Normal ! Si vous avez bien suivi le TP précédent, ce sera un jeu d’enfant pour vous. Pour vous aider, je vous remets ici quelques éléments :
 
--   Le jeu de données [land_matrix_mines](/data/land_matrix/land_matrix_mines.gpkg) à télécharger
+- Le jeu de données [land_matrix_mines](/data/land_matrix/land_matrix_mines.gpkg) à télécharger
 
--   Le fichier de style SLD des couches à copier ci-dessous (vous n’êtes pas obligés d’utiliser ceux-ci !)
+- Le fichier de style SLD des couches à copier ci-dessous (vous n’êtes pas obligés d’utiliser ceux-ci !)
 
 ::: {.callout-note collapse="true"}
 ## SLD pour "deals"
@@ -101,189 +101,6 @@ Vous avez une impression de déjà-vu ? Normal ! Si vous avez bien suivi le TP
 ```
 :::
 
-::: {.callout-note collapse="true"}
-## SLD pour "deals_by_country_centroid"
-
-``` xml
-<?xml version="1.0" encoding="UTF-8"?>
-<StyledLayerDescriptor xmlns="http://www.opengis.net/sld" xmlns:se="http://www.opengis.net/se" xmlns:ogc="http://www.opengis.net/ogc" xsi:schemaLocation="http://www.opengis.net/sld http://schemas.opengis.net/sld/1.1.0/StyledLayerDescriptor.xsd" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1.0">
-  <NamedLayer>
-    <se:Name>gpkg_land_matrix — deals_by_country_centroid</se:Name>
-    <UserStyle>
-      <se:Name>gpkg_land_matrix — deals_by_country_centroid</se:Name>
-      <se:FeatureTypeStyle>
-        <se:Rule>
-          <se:Name>201 - 5466</se:Name>
-          <se:Description>
-            <se:Title>201 - 5466</se:Title>
-          </se:Description>
-          <ogc:Filter xmlns:ogc="http://www.opengis.net/ogc">
-            <ogc:And>
-              <ogc:PropertyIsGreaterThanOrEqualTo>
-                <ogc:PropertyName>suface_ha</ogc:PropertyName>
-                <ogc:Literal>200.81000000000000227</ogc:Literal>
-              </ogc:PropertyIsGreaterThanOrEqualTo>
-              <ogc:PropertyIsLessThanOrEqualTo>
-                <ogc:PropertyName>suface_ha</ogc:PropertyName>
-                <ogc:Literal>5466.3999999999996362</ogc:Literal>
-              </ogc:PropertyIsLessThanOrEqualTo>
-            </ogc:And>
-          </ogc:Filter>
-          <se:PointSymbolizer>
-            <se:Graphic>
-              <se:Mark>
-                <se:WellKnownName>circle</se:WellKnownName>
-                <se:Fill>
-                  <se:SvgParameter name="fill">#e5b636</se:SvgParameter>
-                </se:Fill>
-                <se:Stroke>
-                  <se:SvgParameter name="stroke">#232323</se:SvgParameter>
-                  <se:SvgParameter name="stroke-width">0.5</se:SvgParameter>
-                </se:Stroke>
-              </se:Mark>
-              <se:Size>4</se:Size>
-            </se:Graphic>
-          </se:PointSymbolizer>
-        </se:Rule>
-        <se:Rule>
-          <se:Name>5466 - 20413</se:Name>
-          <se:Description>
-            <se:Title>5466 - 20413</se:Title>
-          </se:Description>
-          <ogc:Filter xmlns:ogc="http://www.opengis.net/ogc">
-            <ogc:And>
-              <ogc:PropertyIsGreaterThan>
-                <ogc:PropertyName>suface_ha</ogc:PropertyName>
-                <ogc:Literal>5466.3999999999996362</ogc:Literal>
-              </ogc:PropertyIsGreaterThan>
-              <ogc:PropertyIsLessThanOrEqualTo>
-                <ogc:PropertyName>suface_ha</ogc:PropertyName>
-                <ogc:Literal>20412.80000000001018634</ogc:Literal>
-              </ogc:PropertyIsLessThanOrEqualTo>
-            </ogc:And>
-          </ogc:Filter>
-          <se:PointSymbolizer>
-            <se:Graphic>
-              <se:Mark>
-                <se:WellKnownName>circle</se:WellKnownName>
-                <se:Fill>
-                  <se:SvgParameter name="fill">#e5b636</se:SvgParameter>
-                </se:Fill>
-                <se:Stroke>
-                  <se:SvgParameter name="stroke">#232323</se:SvgParameter>
-                  <se:SvgParameter name="stroke-width">0.5</se:SvgParameter>
-                </se:Stroke>
-              </se:Mark>
-              <se:Size>10</se:Size>
-            </se:Graphic>
-          </se:PointSymbolizer>
-        </se:Rule>
-        <se:Rule>
-          <se:Name>20413 - 61376</se:Name>
-          <se:Description>
-            <se:Title>20413 - 61376</se:Title>
-          </se:Description>
-          <ogc:Filter xmlns:ogc="http://www.opengis.net/ogc">
-            <ogc:And>
-              <ogc:PropertyIsGreaterThan>
-                <ogc:PropertyName>suface_ha</ogc:PropertyName>
-                <ogc:Literal>20412.80000000001018634</ogc:Literal>
-              </ogc:PropertyIsGreaterThan>
-              <ogc:PropertyIsLessThanOrEqualTo>
-                <ogc:PropertyName>suface_ha</ogc:PropertyName>
-                <ogc:Literal>61375.88199999996868428</ogc:Literal>
-              </ogc:PropertyIsLessThanOrEqualTo>
-            </ogc:And>
-          </ogc:Filter>
-          <se:PointSymbolizer>
-            <se:Graphic>
-              <se:Mark>
-                <se:WellKnownName>circle</se:WellKnownName>
-                <se:Fill>
-                  <se:SvgParameter name="fill">#e5b636</se:SvgParameter>
-                </se:Fill>
-                <se:Stroke>
-                  <se:SvgParameter name="stroke">#232323</se:SvgParameter>
-                  <se:SvgParameter name="stroke-width">0.5</se:SvgParameter>
-                </se:Stroke>
-              </se:Mark>
-              <se:Size>16</se:Size>
-            </se:Graphic>
-          </se:PointSymbolizer>
-        </se:Rule>
-        <se:Rule>
-          <se:Name>61376 - 160220</se:Name>
-          <se:Description>
-            <se:Title>61376 - 160220</se:Title>
-          </se:Description>
-          <ogc:Filter xmlns:ogc="http://www.opengis.net/ogc">
-            <ogc:And>
-              <ogc:PropertyIsGreaterThan>
-                <ogc:PropertyName>suface_ha</ogc:PropertyName>
-                <ogc:Literal>61375.88199999996868428</ogc:Literal>
-              </ogc:PropertyIsGreaterThan>
-              <ogc:PropertyIsLessThanOrEqualTo>
-                <ogc:PropertyName>suface_ha</ogc:PropertyName>
-                <ogc:Literal>160220.00000000005820766</ogc:Literal>
-              </ogc:PropertyIsLessThanOrEqualTo>
-            </ogc:And>
-          </ogc:Filter>
-          <se:PointSymbolizer>
-            <se:Graphic>
-              <se:Mark>
-                <se:WellKnownName>circle</se:WellKnownName>
-                <se:Fill>
-                  <se:SvgParameter name="fill">#e5b636</se:SvgParameter>
-                </se:Fill>
-                <se:Stroke>
-                  <se:SvgParameter name="stroke">#232323</se:SvgParameter>
-                  <se:SvgParameter name="stroke-width">0.5</se:SvgParameter>
-                </se:Stroke>
-              </se:Mark>
-              <se:Size>22</se:Size>
-            </se:Graphic>
-          </se:PointSymbolizer>
-        </se:Rule>
-        <se:Rule>
-          <se:Name>160220 - 1509612</se:Name>
-          <se:Description>
-            <se:Title>160220 - 1509612</se:Title>
-          </se:Description>
-          <ogc:Filter xmlns:ogc="http://www.opengis.net/ogc">
-            <ogc:And>
-              <ogc:PropertyIsGreaterThan>
-                <ogc:PropertyName>suface_ha</ogc:PropertyName>
-                <ogc:Literal>160220.00000000005820766</ogc:Literal>
-              </ogc:PropertyIsGreaterThan>
-              <ogc:PropertyIsLessThanOrEqualTo>
-                <ogc:PropertyName>suface_ha</ogc:PropertyName>
-                <ogc:Literal>1509612</ogc:Literal>
-              </ogc:PropertyIsLessThanOrEqualTo>
-            </ogc:And>
-          </ogc:Filter>
-          <se:PointSymbolizer>
-            <se:Graphic>
-              <se:Mark>
-                <se:WellKnownName>circle</se:WellKnownName>
-                <se:Fill>
-                  <se:SvgParameter name="fill">#e5b636</se:SvgParameter>
-                </se:Fill>
-                <se:Stroke>
-                  <se:SvgParameter name="stroke">#232323</se:SvgParameter>
-                  <se:SvgParameter name="stroke-width">0.5</se:SvgParameter>
-                </se:Stroke>
-              </se:Mark>
-              <se:Size>29</se:Size>
-            </se:Graphic>
-          </se:PointSymbolizer>
-        </se:Rule>
-      </se:FeatureTypeStyle>
-    </UserStyle>
-  </NamedLayer>
-</StyledLayerDescriptor>
-```
-:::
-
 Une fois que vos couches sont (à nouveau) importées dans votre GeoServer et que vous parvenez à les visualiser correctement, **importez la couche "deals" dans votre application OpenLayers.** Il doit s’agir d’une **nouvelle couche** : ne remplacez pas celle de l’exemple que nous venons d’afficher !
 
 Pour rappel, vous pouvez ouvrir l’outil de développement de votre navigateur avec la touche `F12` et vous verrez les messages d’erreur dans l’onglet `Console`. C’est eux qui vous diront ce qui ne va pas dans le code !
@@ -295,11 +112,11 @@ Au besoin, vous pouvez utiliser une fusée de détresse, mais comme pour les vra
 
 ![](https://media1.tenor.com/m/nuBTC0Fcb0kAAAAC/periculum-harry-potter.gif){fig-alt="GIF: Harry Potter flare" fig-align="center" width="593"}
 
--   Prévisualisez votre couche dans GeoServer
+- Prévisualisez votre couche dans GeoServer
 
--   Copiez l’URL qui est dans la barre de votre navigateur
+- Copiez l’URL qui est dans la barre de votre navigateur
 
--   Supprimez tout ce qui est après le "?" et votre URL devrait se terminer par "wms", par exemple : "[http://localhost:8080/geoserver/land_matrix/wms](http://localhost:8080/geoserver/land_matrix/wms')"
+- Supprimez tout ce qui est après le "?" et votre URL devrait se terminer par "wms", par exemple : "[http://localhost:8080/geoserver/land_matrix/wms](http://localhost:8080/geoserver/land_matrix/wms')"
 :::
 
 ::: {.callout-important collapse="true"}
@@ -307,11 +124,11 @@ Au besoin, vous pouvez utiliser une fusée de détresse, mais comme pour les vra
 
 ![](https://media1.tenor.com/m/YpGQDIBC5YYAAAAd/arcane-jinx.gif){fig-alt="GIF : Arcane Jinx flare" fig-align="center"}
 
--   Allez dans "Couches" ou "Prévisualisation de la couche" dans GeoServer
+- Allez dans "Couches" ou "Prévisualisation de la couche" dans GeoServer
 
--   Trouvez votre couche dans la liste et regardez la colonne "Nom"
+- Trouvez votre couche dans la liste et regardez la colonne "Nom"
 
--   La première partie du nom (avant les ":") correspond à l’**espace** et la seconde partie au **nom de la couche**, par exemple : "land_matrix:deals"
+- La première partie du nom (avant les ":") correspond à l’**espace** et la seconde partie au **nom de la couche**, par exemple : "land_matrix:deals"
 :::
 
 ::: {.callout-important collapse="true"}
@@ -447,11 +264,11 @@ const layerCentroid = new VectorLayer({
 
 Vous noterez que la différence principale ici est qu’on appelle une **fonction** et non une constante, et que cette fonction prend `feature` en argument. En fait, ce qu’il se passe, c’est que la fonction va regarder chaque objet de ma couche (chaque *feature*) et appliquer les étapes qu’on a définies à l’intérieur.
 
--   on lit un attribut de notre `feature` avec la méthode `.get()`
+- on lit un attribut de notre `feature` avec la méthode `.get()`
 
--   on calcule un rayon
+- on calcule un rayon
 
--   on définit notre style comme précédemment, mais au lieu d’être une valeur fixe, notre propriété `radius` prend la valeur de notre rayon
+- on définit notre style comme précédemment, mais au lieu d’être une valeur fixe, notre propriété `radius` prend la valeur de notre rayon
 
 Je suis restée volontairement vague dans ce cas pour ne pas vous souffler toutes les réponses. Comme précédemment, vous allez devoir modifier le snippet de code pour rendre la couche un peu plus élégante. Je vous montre mon exemple, essayez de le reproduire le plus fidèlement possible :
 

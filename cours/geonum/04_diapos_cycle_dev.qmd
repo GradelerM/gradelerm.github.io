@@ -2,30 +2,28 @@
 title: "Développer avec NodeJS et OpenLayers"
 subtitle: "Cycle de développement, structure de l’application"
 author: "Marie Gradeler"
-date: 2 Dec 2025
+date: 1 Dec 2026
 format: 
   revealjs: 
     theme: [default, ../../styles/slides.scss]
     transition: slide
     controls: true
     controls-layout: edges
-    footer: "Formation WebCarto GeoNum 2025-2026"
+    footer: "Formation WebCarto GeoNum 2026-2027"
     logo: ../../static/logos/logo-geonum.webp
 ---
 
 ## Sommaire
 
--   Le cycle de développement (web)
+- Le cycle de développement (web)
 
--   Structure de mon application OpenLayers
+- Structure de mon application OpenLayers
 
--   Se familiariser avec le code de l’application
+- Se familiariser avec le code de l’application
 
--   Conseils pour coder
+- Conseils pour coder
 
--   (Une) Méthode pour coder une application OpenLayers
-
--   On ajoute notre première couche ensemble
+- On ajoute notre première couche ensemble
 
 ## Avant toute chose…
 
@@ -43,9 +41,9 @@ flowchart LR
   prod --> dev
 ```
 
--   **Développement :** on ajoute de nouveaux éléments à l’application. Le développement s’effectue en local (sur mon ordinateur), grâce à un serveur de développement (lancé avec `npm start` dans notre cas).
+- **Développement :** on ajoute de nouveaux éléments à l’application. Le développement s’effectue en local (sur mon ordinateur), grâce à un serveur de développement (lancé avec `npm start` dans notre cas).
 
--   **Production :** on met en production ces nouveaux éléments. On *build* l’application avec `npm run build` et on met le résultat, le contenu du dossier `dist/`, dans notre serveur web. Dans notre cas, le Docker Compose s’occupe de connecter `dist/` au serveur Caddy.
+- **Production :** on met en production ces nouveaux éléments. On *build* l’application avec `npm run build` et on met le résultat, le contenu du dossier `dist/`, dans notre serveur web. Dans notre cas, le Docker Compose s’occupe de connecter `dist/` au serveur Caddy.
 
 ## Le cycle du développement web
 
@@ -61,101 +59,27 @@ flowchart LR
     prod --> dev
 ```
 
--   **Développement :** on ajoute de nouveaux éléments à l’application.
+- **Développement :** on ajoute de nouveaux éléments à l’application.
 
--   **Tests :** on teste les nouvelles fonctionnalités. Si on trouve des bugs ou des choses à améliorer, on retourne à la phase de développement.
+- **Tests :** on teste les nouvelles fonctionnalités. Si on trouve des bugs ou des choses à améliorer, on retourne à la phase de développement.
 
--   **Production :** si notre application a passé tous les tests, alors elle est prête à accueillir définitivement les nouveaux éléments qu’on a développés.
-
-## Le cycle du développement web
-
-### Intégration de Git
-
-Comme vous savez utiliser Git pour versionner votre code, on peut complexifier ce schéma en intégrant la création de nouvelle branche, les commits et les fusions de branches (*merge*).
-
-```{mermaid}
-flowchart LR
-  start{"Start"} --> branch{{"git branch"}}
-  branch --> dev("Développement")
-  dev --> build{{"npm run build"}}
-  build --> tests("Tests")
-  tests --> dev
-  build --> commit{{"git commit"}}
-  commit --> merge{{"git merge"}}
-  merge --> prod("Production")
-  prod --> stop{"End"}
-  stop --> start
-```
-
--   Je crée une **nouvelle branche** (`git branch`) pour ma nouvelle *feature* / ma correction de bug, par exemple `fond-carte-stamen`.
-
--   Quand je juge que le développement est terminé, je **build mon application** (`npm run build`) pour pouvoir tester la nouvelle version.
-
--   Si je trouve des bugs, je continue le développement.
-
-## Le cycle du développement web
-
-### Intégration de Git
-
-Comme vous savez utiliser Git pour versionner votre code, on peut complexifier ce schéma en intégrant la création de nouvelle branche, les commits et les fusions de branches (*merge*).
-
-```{mermaid}
-flowchart LR
-  start{"Start"} --> branch{{"git branch"}}
-  branch --> dev("Développement")
-  dev --> build{{"npm run build"}}
-  build --> tests("Tests")
-  tests --> dev
-  build --> commit{{"git commit"}}
-  commit --> merge{{"git merge"}}
-  merge --> prod("Production")
-  prod --> stop{"End"}
-  stop --> start
-```
-
--   Si mon *build* est prêt, je peux *commit* mes changements (`git commit`) et j’ajoute un message qui explique ce que fait le nouveau code que je viens commit. Si votre développement vous fait ajouter beaucoup de code pour une seule feature, vous pouvez (devez) faire plusieurs *commits*. Vous pouvez les voir comme des *checkpoints* dans votre développement — si vous cassez quelque chose, vous pouvez revenir au dernier *commit*, ou celui d’avant, etc.
-
-## Le cycle du développement web
-
-### Intégration de Git
-
-```{mermaid}
-flowchart LR
-  start{"Start"} --> branch{{"git branch"}}
-  branch --> dev("Développement")
-  dev --> build{{"npm run build"}}
-  build --> tests("Tests")
-  tests --> dev
-  build --> commit{{"git commit"}}
-  commit --> merge{{"git merge"}}
-  merge --> prod("Production")
-  prod --> stop{"End"}
-  stop --> start
-```
-
--   Ensuite, je dois *merge* le code de ma branche avec la branche prinicipale de mon code (généralement *main*) avec `git merge`.
-
--   La dernière étape est de mettre mon application en production. C’est très complexe et ce ne sera pas à vous de le faire. Le Docker Compose s’en charge pour vous.
-
-## Le cycle du développement web
-
-On a vu une version **très simplifiée** de ce cycle, mais suffisante pour nos TPs ensemble (et pour votre projet GeoNum). Vous pouvez poursuivre le TP jusqu’à avoir réussi à héberger votre code sur GitHub. Ensuite, on reprendra les diapos pour apprendre à ajouter notre première couche à l’application !
+- **Production :** si notre application a passé tous les tests, alors elle est prête à accueillir définitivement les nouveaux éléments qu’on a développés.
 
 ## Se familiariser avec le code de l’application
 
 Node JS crée beaucoup d’éléments mais voici ceux qu’on utilisera :
 
--   `index.html`
+- `index.html`
 
--   `style.css`
+- `style.css`
 
--   `main.js`
+- `main.js`
 
 Deux autres explications à titre d’information :
 
--   `node_modules/` contient notamment le code des librairies installées, **c’est ici que vit le code source d’OpenLayers**
+- `node_modules/` contient notamment le code des librairies installées, **c’est ici que vit le code source d’OpenLayers**.
 
--   `dist/` contient l’output du build du site, c’est les fichiers qui sont prêts à être servis par le serveur (pour nous, Caddy) pour mettre notre site en **production**
+- `dist/` contient l’output du build du site, c’est les fichiers qui sont prêts à être servis par le serveur (pour nous, Caddy) pour mettre notre site en **production**.
 
 ## Se familiariser avec le code de l’application
 
@@ -208,11 +132,11 @@ html, body {
 
 Des références pratiques pour écrire du CSS :
 
--   [cssreference.io](https://cssreference.io/) pour la plupart des propriétés CSS
+- [cssreference.io](https://cssreference.io/) pour la plupart des propriétés CSS
 
--   [W3schools.com](https://www.w3schools.com/cssref/css_selectors.php) pour les sélécteurs
+- [W3schools.com](https://www.w3schools.com/cssref/css_selectors.php) pour les sélécteurs
 
--   d’excellents guides sur css-tricks.com pour utiliser [grid](https://css-tricks.com/snippets/css/complete-guide-grid/) ou [flexbox](https://css-tricks.com/snippets/css/a-guide-to-flexbox/)
+- d’excellents guides sur css-tricks.com pour utiliser [grid](https://css-tricks.com/snippets/css/complete-guide-grid/) ou [flexbox](https://css-tricks.com/snippets/css/a-guide-to-flexbox/)
 
 ## Se familiariser avec le code de l’application
 
@@ -240,28 +164,6 @@ const map = new Map({
 
 ## Conseils pour coder
 
-### Problématiser
-
-La première chose à faire est de découper le problème / la consigne en plus petits éléments à résoudre.
-
-> [Créez une carte grâce à **OpenLayers** à l’échelle globale. Vous pouvez utiliser le **fond de carte** que vous voulez SAUF celui par défaut (si vous êtes en manque d’inspiration, je vous conseille un des fonds de [Stamen Maps](https://maps.stamen.com/#watercolor/12/37.7706/-122.3782)). Ensuite, en partant du jeu de données [land_matrix_mines](http://localhost:4471/data/land_matrix/land_matrix_mines.gpkg) qu’on a utilisé la dernière fois, **affichez la couche de votre choix sur la carte**. Si vous avez besoin de la couche au format GeoJSON vous pouvez l’exporter comme telle depuis QGIS (pour rappel, on travaille en WGS84, il serait avisé d’exporter la couche dans ce système de projection). Enfin, si vous avez le temps, ajoutez **un titre** à votre carte.]{.smaller}
-
-::: {.incremental .smaller}
--   Créer une application OpenLayers (aucune méthode n’est recommandée, j’ai le choix parmi les options disponibles)
-
--   Changer le fond de carte (fonds Stamen recommandés)
-
--   Chercher comment importer un jeu de données au format vecteur dans une application OpenLayers (la consigne parle de GeoJSON)
-
--   Exporter une couche de land_matrix_mines en GeoJSON (WGS 84)
-
--   Importer la donnée dans mon application
-
--   Afficher la donnée sur la carte OpenLayers
-:::
-
-## Conseils pour coder
-
 ### Ressources : la documentation
 
 **D’abord, la documentation.** C’est la bible d’OpenLayers et vous allez devoir apprendre à la comprendre, au moins en partie, ou vous allez avoir beaucoup de mal à comprendre ce que vous faites quand vous codez. Elle peut être trouvée à cette addresse : <https://openlayers.org/en/latest/apidoc/>
@@ -274,11 +176,11 @@ La première chose à faire est de découper le problème / la consigne en plus 
 
 Tapez "Map" et cliquez sur le premier résultat ([lien ici](https://openlayers.org/en/latest/apidoc/module-ol_Map-Map.html)). On voit en haut de la page :
 
--   Comment importer cet objet `Map`
+- Comment importer cet objet `Map`
 
--   Une description de ce qu’est cet objet `Map`
+- Une description de ce qu’est cet objet `Map`
 
--   Un exemple ("*snippet*", petit morceau de code) qui montre comment utiliser `Map`
+- Un exemple ("*snippet*", petit morceau de code) qui montre comment utiliser `Map`
 
 ## Conseils pour coder
 
@@ -286,11 +188,11 @@ Tapez "Map" et cliquez sur le premier résultat ([lien ici](https://openlayers.o
 
 **Quand on continue à défiler vers le bas, on voit plusieurs autres sections :**
 
--   La définition de la fonction pour créer l’objet `Map` et les options qu’il prend (`new Map(options)`)
+- La définition de la fonction pour créer l’objet `Map` et les options qu’il prend (`new Map(options)`)
 
--   Les évènements qui peuvent être déclenchés ("*fired*") par notre objet `Map` dans la section `Fires:`
+- Les évènements qui peuvent être déclenchés ("*fired*") par notre objet `Map` dans la section `Fires:`
 
--   Les `Méthodes` de l’objet `Map`, donc les fonctions qui peuvent être déclenchées avec cet objet Map pour généralement le lire ou le modifier
+- Les `Méthodes` de l’objet `Map`, donc les fonctions qui peuvent être déclenchées avec cet objet Map pour généralement le lire ou le modifier
 
 ## Conseils pour coder
 
@@ -340,21 +242,21 @@ classDiagram
 **Attributs :**
 
 ::: incremental
--   `target` = l’id de ma `<div>` qui va contenir ma carte
+- `target` = l’id de ma `<div>` qui va contenir ma carte
 
--   `layers` = les couches créées avec OpenLayers qui doivent être ajoutées à ma carte
+- `layers` = les couches créées avec OpenLayers qui doivent être ajoutées à ma carte
 
--   `view` = les paramètres de la vue (centre, niveau de zoom) de ma carte lorsqu’elle est initialisée
+- `view` = les paramètres de la vue (centre, niveau de zoom) de ma carte lorsqu’elle est initialisée
 :::
 
 **Méthodes :**
 
 ::: incremental
--   `addLayer()` = ajouter une couche créée avec OpenLayers à ma carte
+- `addLayer()` = ajouter une couche créée avec OpenLayers à ma carte
 
--   `getLayers()` = récupérer les couches qui sont attachées à ma carte
+- `getLayers()` = récupérer les couches qui sont attachées à ma carte
 
--   `getView()` = récupérer les paramètres de la vue actuelle (centre, niveau de zoom)
+- `getView()` = récupérer les paramètres de la vue actuelle (centre, niveau de zoom)
 :::
 :::::
 :::::::
@@ -453,35 +355,9 @@ Essayez avec : "openlayers layer not showing"
 *Il existe d’autres ressources pour communiquer avec d’autres utilisateurs et poser ses questions. Certains utilisent Reddit, d’autres des forums spécialisés pour leur application, des serveurs Discord…*
 :::
 
-## Conseils pour coder
-
-### L’IA générative pour m’aider un peu partout
-
-Normalement, on en a déjà parlé au cours précédent. L’IA générative peut intervenir à chaque étape du processus.
-
-Référez-vous au cours sur le sujet pour savoir comment optimiser vos prompts et vous en servir plus efficacement.
-
-## (Une) Méthode pour aborder les problèmes en développement web
-
-### Méthode proposée
-
-::: incremental
--   Découper le problème (la consigne, la demande du client…) en plusieurs **petites** étapes.
-
--   Chercher des **tutoriels**, des **exemples** pour chaque étape pour savoir où et comment commencer.
-
--   Commencer à coder en se basant sur les tutoriels / exemples. Partir de quelque chose qui fonctionne et adapter le code **petit à petit** à notre problème. Quand on a du mal à comprendre ce qu’on écrit, utiliser d’abord l’IDE et la documentation.
-
--   Aux premiers problèmes, bugs, etc. chercher la source avec **la console de développement** en abusant des `console.log()`.
-
--   Une fois la source du bug identifiée, utiliser la **documentation**, les forums, les tutoriels, etc. pour corriger le bug.
-
--   Quand votre nouvelle *feature* fonctionne (par exemple une couche qui s’affiche bien), recommencer la boucle pour la feature suivante.
-:::
-
 ## On ajoute notre première couche ensemble
 
-Maintenant, on va ajouter notre première couche WMS ensemble. **Ouvrez `geonum_docker` dans votre IDE préféré et c’est parti !**
+Maintenant, on va ajouter notre première couche WMS ensemble. **C’est parti !**
 
 ![](https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExMHRibDNrZ21pOHVwNmR6dGY2NzQzdTVxMjNndzNhYjFydWJub3h0cCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/gxAuyTiJzxyYWpxLOu/giphy.gif){fig-alt="Ariane 5 setup" fig-align="center"}
 
@@ -494,13 +370,13 @@ Première étape : on **problématise**.
 > Ajoutez une couche de données à votre application OpenLayers à partir d’un flux WMS.
 
 ::: incremental
--   Il me faut une application OpenLayers =\> *check*
+- Il me faut une application OpenLayers =\> *check.*
 
--   Comment est-ce que OpenLayers peut lire les flux WMS ? Est-ce que la librairie est équipée pour ça ? =\> *documentation, exemples officiels, recherches Google*
+- Comment est-ce que OpenLayers peut lire les flux WMS ? Est-ce que la librairie est équipée pour ça ? =\> *documentation, exemples officiels, recherches Google.*
 
--   Trouver et importer un flux WMS
+- Trouver et importer un flux WMS.
 
--   L’afficher sur la carte
+- L’afficher sur la carte.
 :::
 
 ## On ajoute notre première couche ensemble
@@ -508,26 +384,9 @@ Première étape : on **problématise**.
 ### À la recherche d’un exemple
 
 ::: incremental
--   Depuis le site officiel d’OpenLayers, accédez à la référence de l’API (et choisissez la dernière version). Essayez de voir si vous trouvez quelque chose en rapport avec des flux "WMS".
--   Super, on dirait qu’OpenLayers est prévu pour pouvoir lire des flux WMS ! Pour voir comment ça fonctionne, plutôt que de s’arracher les cheveux sur la documentation de l’API, allez dans "Exemples" et tapez "WMS" dans la barre de recherche.
--   **Exercice : on sait qu’on a à disposition un serveur GeoServer. Parmi les exemples OpenLayers, cherchez-en un qui lit de la donnée depuis un GeoServer.**
--   *Quand on a trouvé notre exemple, on peut passer à la suite.*
-:::
-
-## On ajoute notre première couche ensemble
-
-### Préparer mon environnement de développement
-
-Ouvrez votre projet dans VSCode (ou votre IDE préféré). Si votre serveur de développement tourne encore, vous pouvez l’arrêter pour le moment (`ctrl` + `C`).
-
-**Comme on va développer un nouvel élément pour notre application, on va créer une nouvelle branche sur Git.**
-
-::: incremental
--   Regardez si vous avez des changements sur votre branche. Si c’est le cas, on va les *stage* (ajouter aux modifications) puis les *commit* (valider les modifications) et enfin les *push* (pour mettre la branche à jour sur notre GitHub.
-
--   Ensuite, on va créer une nouvelle branche. On lui donne un nom clair, comme `couche-wms-exemple`… quelque chose qui permet de rapidement comprendre ce que vous ajoutez à votre application.
-
--   On n’oublie pas de se déplacer sur cette nouvelle branche ! Quand vous codez, vérifiez que vous n’êtes pas sur "main" (ou "master").
+- Depuis le site officiel d’OpenLayers, accédez à la référence de l’API (et choisissez la dernière version). Essayez de voir si vous trouvez quelque chose en rapport avec des flux "WMS".
+- **Exercice : on sait qu’on a à disposition un serveur GeoServer. Parmi les exemples OpenLayers, cherchez-en un qui lit de la donnée depuis un GeoServer.**
+- *Quand on a trouvé notre exemple, on peut passer à la suite.*
 :::
 
 ## On ajoute notre première couche ensemble
@@ -542,11 +401,11 @@ Gardez cet exemple ouvert dans votre nagivateur, on va le détailler ensemble.
 
 . . .
 
--   le style n’est pas dans `style.css` mais dans une balise de `<style>`. Nous on a déjà un fichier de style qui fonctionne très bien et la carte en plein écran nous plait, on ne change rien.
+- le style n’est pas dans `style.css` mais dans une balise de `<style>`. Nous on a déjà un fichier de style qui fonctionne très bien et la carte en plein écran nous plait, on ne change rien.
 
 . . .
 
--   la balise `<div id="map">` a aussi une classe de style `class = "map"`. Cela permet d’appliquer le même style à toutes les cartes avec la classe `map`. Nous on a une seule carte dans notre application, donc on s’en moque.
+- la balise `<div id="map">` a aussi une classe de style `class = "map"`. Cela permet d’appliquer le même style à toutes les cartes avec la classe `map`. Nous on a une seule carte dans notre application, donc on s’en moque.
 
 . . .
 
@@ -915,11 +774,11 @@ const map = new Map({
 De quoi j’ai besoin pour ajouter une couche WMS à ma carte ?
 
 ::: incremental
--   Il nous faut une source pour le flux WMS qu’on crée avec l’objet `ImageWMS` ([documentation](https://openlayers.org/en/latest/apidoc/module-ol_source_ImageWMS-ImageWMS.html))
+- Il nous faut une source pour le flux WMS qu’on crée avec l’objet `ImageWMS` ([documentation](https://openlayers.org/en/latest/apidoc/module-ol_source_ImageWMS-ImageWMS.html))
 
--   Il nous faut un objet `ImageLayer` pour créer notre couche à partir de notre source
+- Il nous faut un objet `ImageLayer` pour créer notre couche à partir de notre source
 
--   Il nous faut un objet `Map` (déjà créé dans notre cas) auquel ajouter la couche
+- Il nous faut un objet `Map` (déjà créé dans notre cas) auquel ajouter la couche
 :::
 
 . . .
@@ -956,11 +815,11 @@ const ma_couche = new ImageLayer({
 
 Il nous manque un dernier détail : les `imports`. Si vous utilisez le code tel quel, vous allez avoir des messages d’erreur indiquant que les fonctions ne sont pas trouvées. Vous pouvez trouver les imports de trois manières :
 
--   vous regardez les imports dans l’exemple OpenLayers et vous récupérez ceux dont vous avez besoin ([lien](https://openlayers.org/en/latest/examples/wms-image.html))
+- vous regardez les imports dans l’exemple OpenLayers et vous récupérez ceux dont vous avez besoin ([lien](https://openlayers.org/en/latest/examples/wms-image.html))
 
--   vous allez voir la documentation de `ImageWMS` par exemple et la première ligne vous indique comment importer le module dans votre code ([lien](https://openlayers.org/en/latest/apidoc/module-ol_source_ImageWMS-ImageWMS.html))
+- vous allez voir la documentation de `ImageWMS` par exemple et la première ligne vous indique comment importer le module dans votre code ([lien](https://openlayers.org/en/latest/apidoc/module-ol_source_ImageWMS-ImageWMS.html))
 
--   si votre éditeur de code est bien fichu, il peut lui-même ajouter un `import` quand vous appelez un constructeur ou une méthode dans votre code
+- si votre éditeur de code est bien fichu, il peut lui-même ajouter un `import` quand vous appelez un constructeur ou une méthode dans votre code
 
 👆 D’ailleurs, n’oubliez pas que les `import` **doivent toujours être déclarés tout en haut du document !**
 
@@ -1000,83 +859,11 @@ const map = new Map({
 
 ## On ajoute notre première couche ensemble
 
-Ensuite, on doit tester notre application en conditions de déploiement — autrement dit, on teste son *build*.
+**Et voilà ! Bravo, vous êtes prêts pour développer votre application OpenLayers.**
 
-::: incremental
--   Ouvrez un terminal dans le répertoire `geonum_docker/app` et lancez la commande `npm run build`
-
--   Si ce n’est pas fait, lancez votre *stack* server `geonum_docker` (depuis Docker desktop ou avec `docker compose up -d` depuis la racine de votre projet `geonum_docker`)
-
--   Ouvrez votre localhost et vérifiez que vous voyez bien la nouvelle feature sur votre application !
-:::
-
-::: fragment
-**Quand vous estimez que votre nouvelle *feature* est prête (tout fonctionne dans la version build, vous avez ajouté les éléments que vous vouliez, etc.), on va pouvoir la *merge* dans notre branche principale et la mettre en production !**
-:::
-
-## On ajoute notre première couche ensemble
-
-Vous commencez à connaître les étapes.
-
--   *stage* le nouveau code (dans l’IDE ou avec `git add .`)
-
--   *commit* sans oublier votre message (dans l’IDE ou avec `git commit -m "mon message"`)
-
--   *push* les changements sur votre GitHub (dans l’IDE ou avec `git push`)
-
-. . .
-
-Ensuite, il faut qu’on *merge* le code de notre branche de développement dans la branche principale. On pourrait le faire localement, mais on va utiliser GitHub pour ça — vous allez sans doute l’utiliser pour collaborer pendant le projet GéoNum donc autant pratiquer maintenant.
-
-## On ajoute notre première couche ensemble
-
-GitHub devrait vous indiquer que vous avez *push* une branche il y a quelques secondes et vous proposer de faire une *merge request*.
-
-::: callout-tip
-Pour rappel, une *merge request* et une "demande de merge une branche dans une autre". Ici, on veut ajouter notre nouvelle *feature* (branche `couche-WMS-exemple`) dans la branche principale de notre application (branche `main` ou `master`).
-:::
-
-. . .
-
-Ensuite, vous pouvez affiner ce qu’il doit se passer pendant le *merge*. Par exemple, vous pouvez choisir de supprimer la branche `couche-WMS-exemple` à la fin du merge. Je vous le déconseille pour le moment, on la supprimera manuellement.
-
-**Maintenant, lancez le *merge* !**
-
-## On ajoute notre première couche ensemble
-
-Ce qu’on vient de faire, c’est mettre à jour le code de `main` (ou `master`) dans notre dépôt GitHub en y intégrant le code de notre nouvelle branche `couche-WMS-exemple`.
-
-Il ne nous reste plus qu’à récupérer le code sur notre machine et vérifier que tout s’affiche correctement !
-
--   Déplacez-vous sur votre branche principale (dans l’IDE ou avec un `git checkout main`)
-
--   Effectuez un `git pull` (dans l’IDE ou avec `git pull`)
-
--   Allez dans `geonum_docker/app` et utiliser `npm run build` pour build votre application
-
--   Relancez votre *stack* Docker si jamais vous l’aviez arrêtée
-
--   Ouvrez votre localhost et vérifiez que tout fonctionne
-
-## On ajoute notre première couche ensemble
-
-**Et voilà ! Bravo, vous venez de compléter un cycle de développement.**
+Si vous avez des questions, c’est le moment !
 
 ![](https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExNTJ6NjZ6djFwbjUzMmh5OXN2YWplcTRoeGxlY2E4NjZhMXRiOTQwMSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/TRFcNpyLTdo2kUmkwm/giphy.gif){fig-alt="GIF : Ariane 5 décolle !" fig-align="center"}
-
-## On récapitule rapidement ?
-
-Vous savez maintenant :
-
--   **Problématiser** en découpant vos besoins en petites étapes ;
-
--   **Chercher par où commencer** chaque étape dans la documentation et les exemples officiels ;
-
--   **Vous servir de votre IDE**, des forums et autres outils à disposition pour vous appuyer ;
-
--   **Compléter un cycle de développement** de votre nouvelle feature depuis la création de *branch* à la *merge request* sans oublier de *build* votre application.
-
-Maintenant, vous êtes parés pour la suite !
 
 ## À vous !
 

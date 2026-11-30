@@ -11,7 +11,7 @@ format:
 
 - *27 Novembre, 9h-12h* — Architecture Web et Serveurs Cartographiques
 
-- *2 Décembre, 9h-12h* — Introduction à OpenLayers et au cycle de développement d’une application web (aide au projet GéoNum)
+- *1er Décembre, 9h-12h* — Introduction à OpenLayers et au cycle de développement d’une application web (aide au projet GéoNum)
 
 - *8 Décembre, 9h-12h* — Ajouter des couches à la carte (WMS, WFS, GeoJson)
 

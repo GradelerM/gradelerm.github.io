@@ -63,6 +63,112 @@
     "text": "Bienvenue sur mon site en cours de construction. Si vous avez trouvé cette page, vous êtes sûrement un étudiant en master GeoNum. Les ressources pour les TD, c’est par ici !"
   },
   {
+    "objectID": "cours/geonum/04_diapos_intro_openlayers.html#sommaire",
+    "href": "cours/geonum/04_diapos_intro_openlayers.html#sommaire",
+    "title": "Introduction à OpenLayers",
+    "section": "Sommaire",
+    "text": "Sommaire\n\nPrésentation brève d’OpenLayers\nPrésentation (brève aussi) de NodeJS"
+  },
+  {
+    "objectID": "cours/geonum/04_diapos_intro_openlayers.html#présentation-brève-dopenlayers",
+    "href": "cours/geonum/04_diapos_intro_openlayers.html#présentation-brève-dopenlayers",
+    "title": "Introduction à OpenLayers",
+    "section": "Présentation brève d’OpenLayers",
+    "text": "Présentation brève d’OpenLayers\n\nOpenLayers est une librairie JavaScript Open Source qui permet de créer des cartes interactives pour le web.\nLa librairie a plus de 12 000 stars sur GitHub et 3 000 forks.\nAu moment où j’écris ce cours, la dernière mise à jour date de hier.\nL’alpha d’OpenLayers (première version mise en ligne sur GitHub) date de 2013.\n\nC’est une librairie populaire, mature, maintenue et bien documentée."
+  },
+  {
+    "objectID": "cours/geonum/04_diapos_intro_openlayers.html#présentation-brève-dopenlayers-1",
+    "href": "cours/geonum/04_diapos_intro_openlayers.html#présentation-brève-dopenlayers-1",
+    "title": "Introduction à OpenLayers",
+    "section": "Présentation brève d’OpenLayers",
+    "text": "Présentation brève d’OpenLayers\n🤔 Ça ressemble en tout point à Leaflet, non ? Alors pourquoi apprendre les deux ?\n\n👉 Oui et non !\n\nLeaflet est plus pratique pour obtenir rapidement une “jolie” carte avec moins de code, par exemple afficher/masquer les couches.\nMais Leaflet a aussi ses défauts : la carte est plus difficile à customiser “en profondeur” qu’OpenLayers, il y a de nombreux plug-ins qui parfois font plus ou moins la même chose, parfois ne sont plus maintenus, là où beaucoup de ces fonctionnalités sont disponibles dans le code de base d’OpenLayers.\n\n\n\nPour faire simple, selon mon expérience avec les deux librairies, OpenLayers est plus facilement customisable et se repose moins sur des plug-ins externes. Il existe une source de plug-ins pour ajouter des fonctionnalités supplémentaires publiée par l’utilisateur GitHub viglino. Ces extensions ol-ext sont régulièrement maintenues."
+  },
+  {
+    "objectID": "cours/geonum/04_diapos_intro_openlayers.html#présentation-brève-dopenlayers-2",
+    "href": "cours/geonum/04_diapos_intro_openlayers.html#présentation-brève-dopenlayers-2",
+    "title": "Introduction à OpenLayers",
+    "section": "Présentation brève d’OpenLayers",
+    "text": "Présentation brève d’OpenLayers\nIl est donc intéressant de savoir utiliser à la fois Leaflet et OpenLayers car chacune des librairies a ses points forts et ses faiblesses.\nCela dit, en ce qui concerne un usage simplifié, si vous comprenez Leaflet vous comprenez aussi OpenLayers.\n\nOn va devoir créer une application Node JS pour pouvoir importer la librairie OpenLayers et commencer à coder."
+  },
+  {
+    "objectID": "cours/geonum/04_diapos_intro_openlayers.html#les-bases-de-node-js",
+    "href": "cours/geonum/04_diapos_intro_openlayers.html#les-bases-de-node-js",
+    "title": "Introduction à OpenLayers",
+    "section": "Les bases de Node JS",
+    "text": "Les bases de Node JS\nNode JS, c’est ce qu’on appelle un environnement runtime de JavaScript."
+  },
+  {
+    "objectID": "cours/geonum/04_diapos_intro_openlayers.html#les-bases-de-node-js-1",
+    "href": "cours/geonum/04_diapos_intro_openlayers.html#les-bases-de-node-js-1",
+    "title": "Introduction à OpenLayers",
+    "section": "Les bases de Node JS",
+    "text": "Les bases de Node JS\nPour simplifier, voyons comment vous écrivez et exécutez votre code JavaScript jusqu’à maintenant.\n\nOn crée un document index.html dans lequel on met quelque part une balise &lt;script&gt; .\nOn écrit le code dans la balise &lt;script&gt; .\nOn ouvre index.html dans le navigateur.\nComme le JavaScript est dans index.html qui est ouvert dans un navigateur, le navigateur peut exécuter le code JavaScript.\n\nCe n’est pas super pratique quand on commence à avoir une application qui grandit (ou “scale”)."
+  },
+  {
+    "objectID": "cours/geonum/04_diapos_intro_openlayers.html#les-bases-de-node-js-2",
+    "href": "cours/geonum/04_diapos_intro_openlayers.html#les-bases-de-node-js-2",
+    "title": "Introduction à OpenLayers",
+    "section": "Les bases de Node JS",
+    "text": "Les bases de Node JS\nLa force de Node JS est de permettre d’exécuter du code écrit en JavaScript sans passer par le navigateur. Si par la suite vous devez écrire du code côté serveur, vous pouvez aussi le faire en JavaScript. Et surtout, Node JS permet de télécharger facilement des librairies et déployer encore plus facilement notre application pour la mettre en production en utilisant quelques lignes de commande."
+  },
+  {
+    "objectID": "cours/geonum/04_diapos_intro_openlayers.html#les-bases-de-node-js-3",
+    "href": "cours/geonum/04_diapos_intro_openlayers.html#les-bases-de-node-js-3",
+    "title": "Introduction à OpenLayers",
+    "section": "Les bases de Node JS",
+    "text": "Les bases de Node JS\nPour mieux comprendre de quoi on parle, on va commencer par créer une application OpenLayers grâce à NodeJS.\nVous pouvez commencer à suivre le TP !"
+  },
+  {
+    "objectID": "cours/geonum/04_cours_intro_openlayers.html",
+    "href": "cours/geonum/04_cours_intro_openlayers.html",
+    "title": "OpenLayers – cycle de développement",
+    "section": "",
+    "text": "(Re-)Découvrir des outils de développement web et comment les utiliser\nAjouter une application OpenLayers à notre stack Docker\nBuild et “mettre en production” l’application, servie par un serveur Caddy\nComprendre la structure du code de l’application OpenLayers\nAjouter une couche WMS à l’application",
+    "crumbs": [
+      "OpenLayers – cycle de développement"
+    ]
+  },
+  {
+    "objectID": "cours/geonum/04_cours_intro_openlayers.html#objectifs-de-la-session",
+    "href": "cours/geonum/04_cours_intro_openlayers.html#objectifs-de-la-session",
+    "title": "OpenLayers – cycle de développement",
+    "section": "",
+    "text": "(Re-)Découvrir des outils de développement web et comment les utiliser\nAjouter une application OpenLayers à notre stack Docker\nBuild et “mettre en production” l’application, servie par un serveur Caddy\nComprendre la structure du code de l’application OpenLayers\nAjouter une couche WMS à l’application",
+    "crumbs": [
+      "OpenLayers – cycle de développement"
+    ]
+  },
+  {
+    "objectID": "cours/geonum/04_cours_intro_openlayers.html#supports",
+    "href": "cours/geonum/04_cours_intro_openlayers.html#supports",
+    "title": "OpenLayers – cycle de développement",
+    "section": "Supports",
+    "text": "Supports\nCours : Introduction à OpenLayers et NodeJS\nCours : Cycle de développement",
+    "crumbs": [
+      "OpenLayers – cycle de développement"
+    ]
+  },
+  {
+    "objectID": "cours/geonum/04_cours_intro_openlayers.html#tp-mise-en-place-dune-application-openlayers-avec-nodejs",
+    "href": "cours/geonum/04_cours_intro_openlayers.html#tp-mise-en-place-dune-application-openlayers-avec-nodejs",
+    "title": "OpenLayers – cycle de développement",
+    "section": "TP – Mise en place d’une application OpenLayers avec NodeJS",
+    "text": "TP – Mise en place d’une application OpenLayers avec NodeJS\n\nMise à jour du code\nD’abord, on doit s’assurer qu’on récupère les dernières mises à jour depuis le dépôt GitHub source (c’est le mien). Normalement, vous avez créé un fork au cours précédent, on va donc lui demander de se mettre à jour avec sa source.\n\nOuvrez votre Codespaces ou votre répertoire (si vous travaillez en local) dans VSCode.\nDans le terminal, à la racine du projet (pas dans geoserver/ ni dans app/ !) tapez une par une les commandes suivantes :\n\ngit fetch upstream\ngit rebase upstream/main\nVous devriez voir apparaître un nouveau fichier appelé .vite.config.js.\nSi vous le voyez, c’est bon, on peut passer à la suite.\n\n\nCréation de l’application en NodeJS\nOn va ajouter l’application dans notre stack existante. Pour ça, retournez dans le dossier dans lequel on a travaillé lors de la dernière séance (celui avec le GeoServer) qui devrait s’appeler geonum_docker.\nSi un dossier app existe déjà, supprimez-le. Allez-y, ne soyez pas timides !\nSi supprimer app avec les moyens classiques (clic droit par exemple) ne fonctionne pas, utilisez la commande rm comme ceci :\nsudo rm -rf app/\nEnsuite, rendez-vous sur le site officiel d’OpenLayers et cherchez la section “Quick Start”. Prenez le temps de parcourir la page, elle contient toutes les informations dont vous avez besoin. Ensuite, ouvrez un terminal dans votre dossier geonum_docker et tapez la commande suivante :\nnpm create ol-app app\nNote : elle est un peu différente de celle qui vous est donné sur la page. Cherchez la différence, essayez de comprendre ce qui change.\nAllez chercher un fichier appellé vite.config.js dans votre tout nouveau dossier app. Ouvez-le, et remplacez le contenu par ce qui se trouve dans .vite.config.js (situé à la racine du projet). Si vous avez un doute, voici son contenu :\n// Replace app/vite.config.js with this\nimport { defineConfig } from 'vite';\n\nexport default defineConfig({\n  server: {\n    host: true,\n    port: 5173,\n    proxy: {\n      '/geoserver': {\n        target: 'http://localhost:8080',\n        changeOrigin: true,\n      },\n    },\n  },\n});\nEnsuite, déplacez-vous dans le dossier app :\ncd app\nEnsuite, on doit build notre application pour que notre serveur de production (Caddy) puisse lire le contenu de l’application.\nnpm run build\n\n\n\n\n\n\nImportantPoint diapos tous ensemble sur le cycle de développement\n\n\n\n\n\n\n\n\nLe cycle de développement\nComme on l’a vu à l’instant en cours, le développement d’une application est un cycle. Si on le simplifie, on a une boucle qui alterne développement &gt; tests &gt; production.\n\n\n\n\n\nflowchart LR\n    dev(\"Développement\") --&gt; tests\n    tests(\"Tests\") --&gt; dev\n    tests --&gt; prod(\"Production\")\n    prod --&gt; dev\n\n\n\n\n\n\n\nDéveloppement : on ajoute de nouveaux éléments à l’application.\nTests : on teste les nouvelles fonctionnalités. Si on trouve des bugs ou des choses à améliorer, on retourne à la phase de développement.\nProduction : si notre application a passé tous les tests, alors elle est prête à accueillir définitivement les nouveaux éléments qu’on a développés.\n\nPour accéder au serveur de développement (pour développer les nouveaux éléments et faire les tests) :\nnpm start\nPour build notre application qui est stable et prête à être mise en production :\nnpm run build\nPour rappel, si vous voulez voir le résultats de votre build, il faut lancer votre stack docker pour que votre serveur web (Caddy) puisse servir votre application.\ncd .. # Pour revenir à la racine de geonum_docker\ndocker compose up -d\nAccédez à votre http://localhost/ pour voir l’application en production.",
+    "crumbs": [
+      "OpenLayers – cycle de développement"
+    ]
+  },
+  {
+    "objectID": "cours/geonum/04_cours_intro_openlayers.html#tp-jajoute-ma-première-couche-à-lapplication",
+    "href": "cours/geonum/04_cours_intro_openlayers.html#tp-jajoute-ma-première-couche-à-lapplication",
+    "title": "OpenLayers – cycle de développement",
+    "section": "TP – J’ajoute ma première couche à l’application",
+    "text": "TP – J’ajoute ma première couche à l’application\nAvant d’aller plus loin, on va prendre le temps de comprendre comment est structuré le code de notre application et quels outils sont à notre disposition pour coder. Ensuite, on ajoutera la première couche de données ensemble.\nTous les éléments de ce TP se trouvent dans les diapos, alors soyez attentifs !",
+    "crumbs": [
+      "OpenLayers – cycle de développement"
+    ]
+  },
+  {
     "objectID": "cours/geonum/03_cours_geoserver.html",
     "href": "cours/geonum/03_cours_geoserver.html",
     "title": "GeoServer",
@@ -197,7 +303,7 @@
     "href": "cours/geonum/01_cours_introduction.html#cours-en-2026-2027",
     "title": "Introduction",
     "section": "Cours en 2026-2027",
-    "text": "Cours en 2026-2027\n\n27 Novembre, 9h-12h — Architecture Web et Serveurs Cartographiques\n2 Décembre, 9h-12h — Introduction à OpenLayers et au cycle de développement d’une application web (aide au projet GéoNum)\n8 Décembre, 9h-12h — Ajouter des couches à la carte (WMS, WFS, GeoJson)\n9 Décembre, 9h-12h — Interactions carte-interface et enrichir la carte en fonctionnalités",
+    "text": "Cours en 2026-2027\n\n27 Novembre, 9h-12h — Architecture Web et Serveurs Cartographiques\n1er Décembre, 9h-12h — Introduction à OpenLayers et au cycle de développement d’une application web (aide au projet GéoNum)\n8 Décembre, 9h-12h — Ajouter des couches à la carte (WMS, WFS, GeoJson)\n9 Décembre, 9h-12h — Interactions carte-interface et enrichir la carte en fonctionnalités",
     "crumbs": [
       "Introduction"
     ]
@@ -231,7 +337,7 @@
     "href": "cours/geonum/01_diapos_introduction.html#les-cours",
     "title": "Formation WebCarto GeoNum 2026-2027",
     "section": "Les cours",
-    "text": "Les cours\n\n27 Novembre, 9h-12h — Architecture Web et Serveurs Cartographiques\n2 Décembre, 9h-12h — Introduction à OpenLayers et au cycle de développement d’une application web (aide au projet GéoNum)\n8 Décembre, 9h-12h — Ajouter des couches à la carte (WMS, WFS, GeoJson)\n9 Décembre, 9h-12h — Interactions carte-interface et enrichir la carte en fonctionnalités\n\nNous allons travailler sur les serveurs cartographiques, notamment GeoServer, mais aussi sur la librairie de cartographie OpenLayers. Cela va nous demander de savoir écrire du code en JavaScript, d’être capable d’exécuter une ou deux lignes de commandes en Bash et de comprendre l’architecture client-serveur du web.\nJe vous recommande de revoir les cours de Leaflet (entre autres) qui sont complémentaires de celui-ci. Si vous connaissez Leaflet, vous connaissez presque déjà OpenLayers."
+    "text": "Les cours\n\n27 Novembre, 9h-12h — Architecture Web et Serveurs Cartographiques\n1er Décembre, 9h-12h — Introduction à OpenLayers et au cycle de développement d’une application web (aide au projet GéoNum)\n8 Décembre, 9h-12h — Ajouter des couches à la carte (WMS, WFS, GeoJson)\n9 Décembre, 9h-12h — Interactions carte-interface et enrichir la carte en fonctionnalités\n\nNous allons travailler sur les serveurs cartographiques, notamment GeoServer, mais aussi sur la librairie de cartographie OpenLayers. Cela va nous demander de savoir écrire du code en JavaScript, d’être capable d’exécuter une ou deux lignes de commandes en Bash et de comprendre l’architecture client-serveur du web.\nJe vous recommande de revoir les cours de Leaflet (entre autres) qui sont complémentaires de celui-ci. Si vous connaissez Leaflet, vous connaissez presque déjà OpenLayers."
   },
   {
     "objectID": "cours/geonum/01_diapos_introduction.html#les-ressources",
@@ -491,6 +597,315 @@
     "title": "Introduction à GeoServer",
     "section": "GeoServer - Comment utiliser la documentation",
     "text": "GeoServer - Comment utiliser la documentation\nhttps://geoserver.org/"
+  },
+  {
+    "objectID": "cours/geonum/04_diapos_cycle_dev.html#sommaire",
+    "href": "cours/geonum/04_diapos_cycle_dev.html#sommaire",
+    "title": "Développer avec NodeJS et OpenLayers",
+    "section": "Sommaire",
+    "text": "Sommaire\n\nLe cycle de développement (web)\nStructure de mon application OpenLayers\nSe familiariser avec le code de l’application\nConseils pour coder\nOn ajoute notre première couche ensemble"
+  },
+  {
+    "objectID": "cours/geonum/04_diapos_cycle_dev.html#avant-toute-chose",
+    "href": "cours/geonum/04_diapos_cycle_dev.html#avant-toute-chose",
+    "title": "Développer avec NodeJS et OpenLayers",
+    "section": "Avant toute chose…",
+    "text": "Avant toute chose…\nCommencez par suivre la section “Création de l’application en NodeJS” du TP avant de commencer le point sur le cycle de développement."
+  },
+  {
+    "objectID": "cours/geonum/04_diapos_cycle_dev.html#le-cycle-du-développement-web",
+    "href": "cours/geonum/04_diapos_cycle_dev.html#le-cycle-du-développement-web",
+    "title": "Développer avec NodeJS et OpenLayers",
+    "section": "Le cycle du développement web",
+    "text": "Le cycle du développement web\nLa version simpliste\nLe développement d’une application est un cycle. Si on le simplifie, on a une boucle entre le développement lui-même et la mise en production de l’application.\n\n\n\n\n\nflowchart LR\n  dev(\"Développement\") --&gt; prod(\"Production\")\n  prod --&gt; dev\n\n\n\n\n\n\n\nDéveloppement : on ajoute de nouveaux éléments à l’application. Le développement s’effectue en local (sur mon ordinateur), grâce à un serveur de développement (lancé avec npm start dans notre cas).\nProduction : on met en production ces nouveaux éléments. On build l’application avec npm run build et on met le résultat, le contenu du dossier dist/, dans notre serveur web. Dans notre cas, le Docker Compose s’occupe de connecter dist/ au serveur Caddy."
+  },
+  {
+    "objectID": "cours/geonum/04_diapos_cycle_dev.html#le-cycle-du-développement-web-1",
+    "href": "cours/geonum/04_diapos_cycle_dev.html#le-cycle-du-développement-web-1",
+    "title": "Développer avec NodeJS et OpenLayers",
+    "section": "Le cycle du développement web",
+    "text": "Le cycle du développement web\nLe quality check pour mettre une nouvelle version en production : les tests\nDans la réalité, et vous l’avez déjà certainement appliqué sans vous en rendre compte, il faut vérifier que l’application est prête à être mise en production : en gros, que nos nouveaux éléments fonctionnent bien et qu’on ne rajoute pas de nouveaux bugs.\n\n\n\n\n\nflowchart LR\n    dev(\"Développement\") --&gt; tests\n    tests(\"Tests\") --&gt; dev\n    tests --&gt; prod(\"Production\")\n    prod --&gt; dev\n\n\n\n\n\n\n\nDéveloppement : on ajoute de nouveaux éléments à l’application.\nTests : on teste les nouvelles fonctionnalités. Si on trouve des bugs ou des choses à améliorer, on retourne à la phase de développement.\nProduction : si notre application a passé tous les tests, alors elle est prête à accueillir définitivement les nouveaux éléments qu’on a développés."
+  },
+  {
+    "objectID": "cours/geonum/04_diapos_cycle_dev.html#se-familiariser-avec-le-code-de-lapplication",
+    "href": "cours/geonum/04_diapos_cycle_dev.html#se-familiariser-avec-le-code-de-lapplication",
+    "title": "Développer avec NodeJS et OpenLayers",
+    "section": "Se familiariser avec le code de l’application",
+    "text": "Se familiariser avec le code de l’application\nNode JS crée beaucoup d’éléments mais voici ceux qu’on utilisera :\n\nindex.html\nstyle.css\nmain.js\n\nDeux autres explications à titre d’information :\n\nnode_modules/ contient notamment le code des librairies installées, c’est ici que vit le code source d’OpenLayers.\ndist/ contient l’output du build du site, c’est les fichiers qui sont prêts à être servis par le serveur (pour nous, Caddy) pour mettre notre site en production."
+  },
+  {
+    "objectID": "cours/geonum/04_diapos_cycle_dev.html#se-familiariser-avec-le-code-de-lapplication-1",
+    "href": "cours/geonum/04_diapos_cycle_dev.html#se-familiariser-avec-le-code-de-lapplication-1",
+    "title": "Développer avec NodeJS et OpenLayers",
+    "section": "Se familiariser avec le code de l’application",
+    "text": "Se familiariser avec le code de l’application\nindex.html\n&lt;!DOCTYPE html&gt;\n&lt;html lang=\"en\"&gt;\n  &lt;head&gt;\n    &lt;meta charset=\"UTF-8\" /&gt;\n    &lt;link rel=\"icon\" type=\"image/x-icon\" href=\"https://openlayers.org/favicon.ico\" /&gt;\n    &lt;meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" /&gt;\n    &lt;title&gt;Using OpenLayers with Vite&lt;/title&gt;\n  &lt;/head&gt;\n  &lt;body&gt;\n    &lt;div id=\"map\"&gt;&lt;/div&gt;\n    &lt;script type=\"module\" src=\"./main.js\"&gt;&lt;/script&gt;\n  &lt;/body&gt;\n&lt;/html&gt;"
+  },
+  {
+    "objectID": "cours/geonum/04_diapos_cycle_dev.html#se-familiariser-avec-le-code-de-lapplication-2",
+    "href": "cours/geonum/04_diapos_cycle_dev.html#se-familiariser-avec-le-code-de-lapplication-2",
+    "title": "Développer avec NodeJS et OpenLayers",
+    "section": "Se familiariser avec le code de l’application",
+    "text": "Se familiariser avec le code de l’application\nindex.html\nUne référence pratique pour les balises html : W3schools.com"
+  },
+  {
+    "objectID": "cours/geonum/04_diapos_cycle_dev.html#se-familiariser-avec-le-code-de-lapplication-3",
+    "href": "cours/geonum/04_diapos_cycle_dev.html#se-familiariser-avec-le-code-de-lapplication-3",
+    "title": "Développer avec NodeJS et OpenLayers",
+    "section": "Se familiariser avec le code de l’application",
+    "text": "Se familiariser avec le code de l’application\nstyle.css\n@import \"node_modules/ol/ol.css\";\n\nhtml, body {\n  margin: 0;\n  height: 100%;\n}\n#map {\n  position: absolute;\n  top: 0;\n  bottom: 0;\n  width: 100%;\n}"
+  },
+  {
+    "objectID": "cours/geonum/04_diapos_cycle_dev.html#se-familiariser-avec-le-code-de-lapplication-4",
+    "href": "cours/geonum/04_diapos_cycle_dev.html#se-familiariser-avec-le-code-de-lapplication-4",
+    "title": "Développer avec NodeJS et OpenLayers",
+    "section": "Se familiariser avec le code de l’application",
+    "text": "Se familiariser avec le code de l’application\nstyle.css\nDes références pratiques pour écrire du CSS :\n\ncssreference.io pour la plupart des propriétés CSS\nW3schools.com pour les sélécteurs\nd’excellents guides sur css-tricks.com pour utiliser grid ou flexbox"
+  },
+  {
+    "objectID": "cours/geonum/04_diapos_cycle_dev.html#se-familiariser-avec-le-code-de-lapplication-5",
+    "href": "cours/geonum/04_diapos_cycle_dev.html#se-familiariser-avec-le-code-de-lapplication-5",
+    "title": "Développer avec NodeJS et OpenLayers",
+    "section": "Se familiariser avec le code de l’application",
+    "text": "Se familiariser avec le code de l’application\nmain.js\nimport './style.css';\nimport {Map, View} from 'ol';\nimport TileLayer from 'ol/layer/Tile';\nimport OSM from 'ol/source/OSM';\n\nconst map = new Map({\n  target: 'map',\n  layers: [\n    new TileLayer({\n      source: new OSM()\n    })\n  ],\n  view: new View({\n    center: [0, 0],\n    zoom: 2\n  })\n});"
+  },
+  {
+    "objectID": "cours/geonum/04_diapos_cycle_dev.html#conseils-pour-coder",
+    "href": "cours/geonum/04_diapos_cycle_dev.html#conseils-pour-coder",
+    "title": "Développer avec NodeJS et OpenLayers",
+    "section": "Conseils pour coder",
+    "text": "Conseils pour coder\nRessources : la documentation\nD’abord, la documentation. C’est la bible d’OpenLayers et vous allez devoir apprendre à la comprendre, au moins en partie, ou vous allez avoir beaucoup de mal à comprendre ce que vous faites quand vous codez. Elle peut être trouvée à cette addresse : https://openlayers.org/en/latest/apidoc/"
+  },
+  {
+    "objectID": "cours/geonum/04_diapos_cycle_dev.html#conseils-pour-coder-1",
+    "href": "cours/geonum/04_diapos_cycle_dev.html#conseils-pour-coder-1",
+    "title": "Développer avec NodeJS et OpenLayers",
+    "section": "Conseils pour coder",
+    "text": "Conseils pour coder\nRessources : la documentation\nExemple d’utilisation de la documentation pour l’objet Map qui est créé dans main.js :\nTapez “Map” et cliquez sur le premier résultat (lien ici). On voit en haut de la page :\n\nComment importer cet objet Map\nUne description de ce qu’est cet objet Map\nUn exemple (“snippet”, petit morceau de code) qui montre comment utiliser Map"
+  },
+  {
+    "objectID": "cours/geonum/04_diapos_cycle_dev.html#conseils-pour-coder-2",
+    "href": "cours/geonum/04_diapos_cycle_dev.html#conseils-pour-coder-2",
+    "title": "Développer avec NodeJS et OpenLayers",
+    "section": "Conseils pour coder",
+    "text": "Conseils pour coder\nRessources : la documentation\nQuand on continue à défiler vers le bas, on voit plusieurs autres sections :\n\nLa définition de la fonction pour créer l’objet Map et les options qu’il prend (new Map(options))\nLes évènements qui peuvent être déclenchés (“fired”) par notre objet Map dans la section Fires:\nLes Méthodes de l’objet Map, donc les fonctions qui peuvent être déclenchées avec cet objet Map pour généralement le lire ou le modifier"
+  },
+  {
+    "objectID": "cours/geonum/04_diapos_cycle_dev.html#conseils-pour-coder-3",
+    "href": "cours/geonum/04_diapos_cycle_dev.html#conseils-pour-coder-3",
+    "title": "Développer avec NodeJS et OpenLayers",
+    "section": "Conseils pour coder",
+    "text": "Conseils pour coder\nLa documentation\n\n\n\n\n\nclassDiagram\n    class Map{\n        controls\n        pixelRatio\n        interactions\n        keyboardEventTarget\n        layers\n        maxTilesLoading\n        moveTolerance\n        overlays\n        target\n        view\n        +methods…()\n    }\n\n\n\n\n\n\nOK c’est un peu compliqué. Pour simplifier, on va prendre les éléments qui nous intéressent le plus."
+  },
+  {
+    "objectID": "cours/geonum/04_diapos_cycle_dev.html#conseils-pour-coder-4",
+    "href": "cours/geonum/04_diapos_cycle_dev.html#conseils-pour-coder-4",
+    "title": "Développer avec NodeJS et OpenLayers",
+    "section": "Conseils pour coder",
+    "text": "Conseils pour coder\nLa documentation\n\n\n\n\n\n\n\nclassDiagram\n    class Map{\n        target\n        layers\n        view\n        +addLayer()\n        +getlayers()\n        +getView()\n    }\n\n\n\n\n\n\n\nClasse : Map\nAttributs :\n\ntarget = l’id de ma &lt;div&gt; qui va contenir ma carte\nlayers = les couches créées avec OpenLayers qui doivent être ajoutées à ma carte\nview = les paramètres de la vue (centre, niveau de zoom) de ma carte lorsqu’elle est initialisée\n\nMéthodes :\n\naddLayer() = ajouter une couche créée avec OpenLayers à ma carte\ngetLayers() = récupérer les couches qui sont attachées à ma carte\ngetView() = récupérer les paramètres de la vue actuelle (centre, niveau de zoom)"
+  },
+  {
+    "objectID": "cours/geonum/04_diapos_cycle_dev.html#conseils-pour-coder-5",
+    "href": "cours/geonum/04_diapos_cycle_dev.html#conseils-pour-coder-5",
+    "title": "Développer avec NodeJS et OpenLayers",
+    "section": "Conseils pour coder",
+    "text": "Conseils pour coder\nLa documentation\nPour créer une carte sous OpenLayers, le point d’entrée principal est la galerie d’exemples. Je vous conseille vivement de toujours commencer par là avant d’aller voir d’autres ressources comme StackOverflow, etc. comme ce sont les exemples officiels qui sont maintenus à jour et respectent les bonnes pratiques d’utilisation du code OpenLayers.\nPar exemple, si vous souhaitez ajouter un flux WMS à votre carte, basez-vous sur le code de l’exemple Single Image WMS."
+  },
+  {
+    "objectID": "cours/geonum/04_diapos_cycle_dev.html#conseils-pour-coder-6",
+    "href": "cours/geonum/04_diapos_cycle_dev.html#conseils-pour-coder-6",
+    "title": "Développer avec NodeJS et OpenLayers",
+    "section": "Conseils pour coder",
+    "text": "Conseils pour coder\nLes extensions de l’IDE\nLes extensions présentes dans votre IDE (comme VSCode) vous donnent des indications sur les fonctions que vous utilisez.\n\nconsole.\nVSCode devrait vous proposer la liste des méthodes de console. Si vous commencez à taper la lettre l, il devrait vous proposer log en tête de liste. Il vous suffit d’appuyer sur “Entrée” pour valider l’autocomplétion.\n\n\nconsole.log()\nOuvrez les parenthèses et laissez votre curseur à l’intérieur. VSCode devrait vous afficher les arguments attendus (message), leur type (any), s’il y a des arguments optionnels possibles (oui)… et quelques exemples."
+  },
+  {
+    "objectID": "cours/geonum/04_diapos_cycle_dev.html#conseils-pour-coder-7",
+    "href": "cours/geonum/04_diapos_cycle_dev.html#conseils-pour-coder-7",
+    "title": "Développer avec NodeJS et OpenLayers",
+    "section": "Conseils pour coder",
+    "text": "Conseils pour coder\nLa console de développement\nLes outils de développeurs, et particulièrement la console, sont indispensables pour développer une application web. Pour y accéder, ouvrez votre application dans votre navigateur et appuyez sur la touche F12.\n\nLa console vous montre les messages d’erreur et vous indique à quel ligne l’erreur a lieu. Apprenez à l’utiliser pour corriger plus facilement vos bugs.\n\n\nUtilisez la fonction console.log() pour afficher les éléments de votre choix dans votre application. Essayez !\nconst a = 10;\n\nconsole.log(\"=== AFFICHAGE VARIABLE a ===\");\nconsole.log(a);\n=== AFFICHAGE VARIABLE a ===\n10"
+  },
+  {
+    "objectID": "cours/geonum/04_diapos_cycle_dev.html#conseils-pour-coder-8",
+    "href": "cours/geonum/04_diapos_cycle_dev.html#conseils-pour-coder-8",
+    "title": "Développer avec NodeJS et OpenLayers",
+    "section": "Conseils pour coder",
+    "text": "Conseils pour coder\nMaintenant qu’on a vu les ressources officielles d’OpenLayers et comment utiliser notre IDE, on va regarder ce qu’il y a d’autre."
+  },
+  {
+    "objectID": "cours/geonum/04_diapos_cycle_dev.html#conseils-pour-coder-9",
+    "href": "cours/geonum/04_diapos_cycle_dev.html#conseils-pour-coder-9",
+    "title": "Développer avec NodeJS et OpenLayers",
+    "section": "Conseils pour coder",
+    "text": "Conseils pour coder\nLes tutoriels pour bien démarrer\nÇa fonctionne peut-être moins bien en salle de classe, mais les tutoriels vidéo restent un très bon moyen d’apprendre à utiliser une librairie. Pensez à vérifier que la vidéo est assez récente (regardez la date de publication).\n\nVous pouvez aussi trouver des tutoriels au format écrit comme des articles de blog — blogs privés, Medium, etc.\nComme pour les vidéos, regardez la date de publication et essayez de choisir du contenu récent. Il serait dommage de suivre un tutoriel datant d’OpenLayers 5 en était sous OpenLayers 7+."
+  },
+  {
+    "objectID": "cours/geonum/04_diapos_cycle_dev.html#conseils-pour-coder-10",
+    "href": "cours/geonum/04_diapos_cycle_dev.html#conseils-pour-coder-10",
+    "title": "Développer avec NodeJS et OpenLayers",
+    "section": "Conseils pour coder",
+    "text": "Conseils pour coder\nLes forums pour résoudre ses problèmes\nLes sources de discussion les plus connues pour parler de code sont StackOverflow et StackExchange.\n\nLes Stack sont des forums spécialisés où les utilisateurs posent des questions, généralement liées à l’utilisation d’un logiciel, au développement en se basant sur une certaine librairie…\n\n\nPas la peine de taper votre recherche dans StackOverflow ou StackExchange. Si vous avez un bug, faites une recherche Google… ils sont généralement dans les premiers résultats.\nEssayez avec : “openlayers layer not showing”\n\n\nIl existe d’autres ressources pour communiquer avec d’autres utilisateurs et poser ses questions. Certains utilisent Reddit, d’autres des forums spécialisés pour leur application, des serveurs Discord…"
+  },
+  {
+    "objectID": "cours/geonum/04_diapos_cycle_dev.html#on-ajoute-notre-première-couche-ensemble",
+    "href": "cours/geonum/04_diapos_cycle_dev.html#on-ajoute-notre-première-couche-ensemble",
+    "title": "Développer avec NodeJS et OpenLayers",
+    "section": "On ajoute notre première couche ensemble",
+    "text": "On ajoute notre première couche ensemble\nMaintenant, on va ajouter notre première couche WMS ensemble. C’est parti !"
+  },
+  {
+    "objectID": "cours/geonum/04_diapos_cycle_dev.html#on-ajoute-notre-première-couche-ensemble-1",
+    "href": "cours/geonum/04_diapos_cycle_dev.html#on-ajoute-notre-première-couche-ensemble-1",
+    "title": "Développer avec NodeJS et OpenLayers",
+    "section": "On ajoute notre première couche ensemble",
+    "text": "On ajoute notre première couche ensemble\nProblématisation\nPremière étape : on problématise.\n\nAjoutez une couche de données à votre application OpenLayers à partir d’un flux WMS.\n\n\nIl me faut une application OpenLayers =&gt; check.\nComment est-ce que OpenLayers peut lire les flux WMS ? Est-ce que la librairie est équipée pour ça ? =&gt; documentation, exemples officiels, recherches Google.\nTrouver et importer un flux WMS.\nL’afficher sur la carte."
+  },
+  {
+    "objectID": "cours/geonum/04_diapos_cycle_dev.html#on-ajoute-notre-première-couche-ensemble-2",
+    "href": "cours/geonum/04_diapos_cycle_dev.html#on-ajoute-notre-première-couche-ensemble-2",
+    "title": "Développer avec NodeJS et OpenLayers",
+    "section": "On ajoute notre première couche ensemble",
+    "text": "On ajoute notre première couche ensemble\nÀ la recherche d’un exemple\n\nDepuis le site officiel d’OpenLayers, accédez à la référence de l’API (et choisissez la dernière version). Essayez de voir si vous trouvez quelque chose en rapport avec des flux “WMS”.\nExercice : on sait qu’on a à disposition un serveur GeoServer. Parmi les exemples OpenLayers, cherchez-en un qui lit de la donnée depuis un GeoServer.\nQuand on a trouvé notre exemple, on peut passer à la suite."
+  },
+  {
+    "objectID": "cours/geonum/04_diapos_cycle_dev.html#on-ajoute-notre-première-couche-ensemble-3",
+    "href": "cours/geonum/04_diapos_cycle_dev.html#on-ajoute-notre-première-couche-ensemble-3",
+    "title": "Développer avec NodeJS et OpenLayers",
+    "section": "On ajoute notre première couche ensemble",
+    "text": "On ajoute notre première couche ensemble\nMaintenant qu’on est prêts, on peut reprendre notre exemple et commencer à coder. On utilisera donc l’exemple “Single image WMS” d’OpenLayers qui nous permet d’ajouter une couche WMS depuis un GeoServer à notre application.\nGardez cet exemple ouvert dans votre nagivateur, on va le détailler ensemble."
+  },
+  {
+    "objectID": "cours/geonum/04_diapos_cycle_dev.html#on-ajoute-notre-première-couche-ensemble-4",
+    "href": "cours/geonum/04_diapos_cycle_dev.html#on-ajoute-notre-première-couche-ensemble-4",
+    "title": "Développer avec NodeJS et OpenLayers",
+    "section": "On ajoute notre première couche ensemble",
+    "text": "On ajoute notre première couche ensemble\n🤔 Qu’est-ce qui est différent dans index.html ?\n\n\nle style n’est pas dans style.css mais dans une balise de &lt;style&gt;. Nous on a déjà un fichier de style qui fonctionne très bien et la carte en plein écran nous plait, on ne change rien.\n\n\n\n\nla balise &lt;div id=\"map\"&gt; a aussi une classe de style class = \"map\". Cela permet d’appliquer le même style à toutes les cartes avec la classe map. Nous on a une seule carte dans notre application, donc on s’en moque.\n\n\n\nEn gros, on n’a rien à modifier dans index.html ni dans le fichier de style style.css. On peut passer au gros morceau : le fichier de script main.js."
+  },
+  {
+    "objectID": "cours/geonum/04_diapos_cycle_dev.html#on-ajoute-notre-première-couche-ensemble-5",
+    "href": "cours/geonum/04_diapos_cycle_dev.html#on-ajoute-notre-première-couche-ensemble-5",
+    "title": "Développer avec NodeJS et OpenLayers",
+    "section": "On ajoute notre première couche ensemble",
+    "text": "On ajoute notre première couche ensemble\n🤔 Qu’est-ce qui est différent dans main.js ?\n\n👆 Mon conseil : au début, ignorez toute la section import qui peut sembler un peu floue et concentrez vous sur les variables qui sont définies dans le code, puis sur les objets OpenLayers.\n\n\n\n\nNotre code :\nimport './style.css';\nimport {Map, View} from 'ol';\nimport TileLayer from 'ol/layer/Tile';\nimport OSM from 'ol/source/OSM';\n\nconst map = new Map({\n  target: 'map',\n  layers: [\n    new TileLayer({\n      source: new OSM()\n    })\n  ],\n  view: new View({\n    center: [0, 0],\n    zoom: 2\n  })\n});\n\nLe code de l’exemple :\nimport ImageWMS from 'ol/source/ImageWMS.js';\nimport Map from 'ol/Map.js';\nimport OSM from 'ol/source/OSM.js';\nimport View from 'ol/View.js';\nimport {Image as ImageLayer, Tile as TileLayer} from 'ol/layer.js';\n\nconst layers = [\n  new TileLayer({\n    source: new OSM(),\n  }),\n  new ImageLayer({\n    extent: [-13884991, 2870341, -7455066, 6338219],\n    source: new ImageWMS({\n      url: 'https://ahocevar.com/geoserver/wms',\n      params: {'LAYERS': 'topp:states'},\n      ratio: 1,\n      serverType: 'geoserver',\n    }),\n  }),\n];\nconst map = new Map({\n  layers: layers,\n  target: 'map',\n  view: new View({\n    center: [-10997148, 4569099],\n    zoom: 4,\n  }),\n});"
+  },
+  {
+    "objectID": "cours/geonum/04_diapos_cycle_dev.html#on-ajoute-notre-première-couche-ensemble-6",
+    "href": "cours/geonum/04_diapos_cycle_dev.html#on-ajoute-notre-première-couche-ensemble-6",
+    "title": "Développer avec NodeJS et OpenLayers",
+    "section": "On ajoute notre première couche ensemble",
+    "text": "On ajoute notre première couche ensemble\n\n\nNotre code :\nimport './style.css';\nimport {Map, View} from 'ol';\nimport TileLayer from 'ol/layer/Tile';\nimport OSM from 'ol/source/OSM';\n\nconst map = new Map({\n  target: 'map',\n  layers: [\n    new TileLayer({\n      source: new OSM()\n    })\n  ],\n  view: new View({\n    center: [0, 0],\n    zoom: 2\n  })\n});\n\nLe code de l’exemple :\nimport ImageWMS from 'ol/source/ImageWMS.js';\nimport Map from 'ol/Map.js';\nimport OSM from 'ol/source/OSM.js';\nimport View from 'ol/View.js';\nimport {Image as ImageLayer, Tile as TileLayer} from 'ol/layer.js';\n\nconst layers = [\n  new TileLayer({\n    source: new OSM(),\n  }),\n  new ImageLayer({\n    extent: [-13884991, 2870341, -7455066, 6338219],\n    source: new ImageWMS({\n      url: 'https://ahocevar.com/geoserver/wms',\n      params: {'LAYERS': 'topp:states'},\n      ratio: 1,\n      serverType: 'geoserver',\n    }),\n  }),\n];\nconst map = new Map({\n  layers: layers,\n  target: 'map',\n  view: new View({\n    center: [-10997148, 4569099],\n    zoom: 4,\n  }),\n});"
+  },
+  {
+    "objectID": "cours/geonum/04_diapos_cycle_dev.html#on-ajoute-notre-première-couche-ensemble-7",
+    "href": "cours/geonum/04_diapos_cycle_dev.html#on-ajoute-notre-première-couche-ensemble-7",
+    "title": "Développer avec NodeJS et OpenLayers",
+    "section": "On ajoute notre première couche ensemble",
+    "text": "On ajoute notre première couche ensemble\n\n\nNotre code :\nimport './style.css';\nimport {Map, View} from 'ol';\nimport TileLayer from 'ol/layer/Tile';\nimport OSM from 'ol/source/OSM';\n\nconst map = new Map({\n  target: 'map',\n  layers: [\n    new TileLayer({\n      source: new OSM()\n    })\n  ],\n  view: new View({\n    center: [0, 0],\n    zoom: 2\n  })\n});\n\nLe code de l’exemple :\nimport ImageWMS from 'ol/source/ImageWMS.js';\nimport Map from 'ol/Map.js';\nimport OSM from 'ol/source/OSM.js';\nimport View from 'ol/View.js';\nimport {Image as ImageLayer, Tile as TileLayer} from 'ol/layer.js';\n\nconst layers = [\n  new TileLayer({\n    source: new OSM(),\n  }),\n  new ImageLayer({\n    extent: [-13884991, 2870341, -7455066, 6338219],\n    source: new ImageWMS({\n      url: 'https://ahocevar.com/geoserver/wms',\n      params: {'LAYERS': 'topp:states'},\n      ratio: 1,\n      serverType: 'geoserver',\n    }),\n  }),\n];\nconst map = new Map({\n  layers: layers,\n  target: 'map',\n  view: new View({\n    center: [-10997148, 4569099],\n    zoom: 4,\n  }),\n});"
+  },
+  {
+    "objectID": "cours/geonum/04_diapos_cycle_dev.html#on-ajoute-notre-première-couche-ensemble-8",
+    "href": "cours/geonum/04_diapos_cycle_dev.html#on-ajoute-notre-première-couche-ensemble-8",
+    "title": "Développer avec NodeJS et OpenLayers",
+    "section": "On ajoute notre première couche ensemble",
+    "text": "On ajoute notre première couche ensemble\n\n\nNotre code :\nimport './style.css';\nimport {Map, View} from 'ol';\nimport TileLayer from 'ol/layer/Tile';\nimport OSM from 'ol/source/OSM';\n\nconst map = new Map({\n  target: 'map',\n  layers: [\n    new TileLayer({\n      source: new OSM()\n    })\n  ],\n  view: new View({\n    center: [0, 0],\n    zoom: 2\n  })\n});\n\nLe code de l’exemple :\nimport ImageWMS from 'ol/source/ImageWMS.js';\nimport Map from 'ol/Map.js';\nimport OSM from 'ol/source/OSM.js';\nimport View from 'ol/View.js';\nimport {Image as ImageLayer, Tile as TileLayer} from 'ol/layer.js';\n\nconst layers = [\n  new TileLayer({\n    source: new OSM(),\n  }),\n  new ImageLayer({\n    extent: [-13884991, 2870341, -7455066, 6338219],\n    source: new ImageWMS({\n      url: 'https://ahocevar.com/geoserver/wms',\n      params: {'LAYERS': 'topp:states'},\n      ratio: 1,\n      serverType: 'geoserver',\n    }),\n  }),\n];\nconst map = new Map({\n  layers: layers,\n  target: 'map',\n  view: new View({\n    center: [-10997148, 4569099],\n    zoom: 4,\n  }),\n});"
+  },
+  {
+    "objectID": "cours/geonum/04_diapos_cycle_dev.html#on-ajoute-notre-première-couche-ensemble-9",
+    "href": "cours/geonum/04_diapos_cycle_dev.html#on-ajoute-notre-première-couche-ensemble-9",
+    "title": "Développer avec NodeJS et OpenLayers",
+    "section": "On ajoute notre première couche ensemble",
+    "text": "On ajoute notre première couche ensemble\n\n\nNotre code :\nimport './style.css';\nimport {Map, View} from 'ol';\nimport TileLayer from 'ol/layer/Tile';\nimport OSM from 'ol/source/OSM';\n\nconst map = new Map({\n  target: 'map',\n  layers: [\n    new TileLayer({\n      source: new OSM()\n    })\n  ],\n  view: new View({\n    center: [0, 0],\n    zoom: 2\n  })\n});\n\nLe code de l’exemple :\nimport ImageWMS from 'ol/source/ImageWMS.js';\nimport Map from 'ol/Map.js';\nimport OSM from 'ol/source/OSM.js';\nimport View from 'ol/View.js';\nimport {Image as ImageLayer, Tile as TileLayer} from 'ol/layer.js';\n\nconst layers = [\n  new TileLayer({\n    source: new OSM(),\n  }),\n  new ImageLayer({\n    extent: [-13884991, 2870341, -7455066, 6338219],\n    source: new ImageWMS({\n      url: 'https://ahocevar.com/geoserver/wms',\n      params: {'LAYERS': 'topp:states'},\n      ratio: 1,\n      serverType: 'geoserver',\n    }),\n  }),\n];\nconst map = new Map({\n  layers: layers,\n  target: 'map',\n  view: new View({\n    center: [-10997148, 4569099],\n    zoom: 4,\n  }),\n});"
+  },
+  {
+    "objectID": "cours/geonum/04_diapos_cycle_dev.html#on-ajoute-notre-première-couche-ensemble-10",
+    "href": "cours/geonum/04_diapos_cycle_dev.html#on-ajoute-notre-première-couche-ensemble-10",
+    "title": "Développer avec NodeJS et OpenLayers",
+    "section": "On ajoute notre première couche ensemble",
+    "text": "On ajoute notre première couche ensemble\nLe code de l’exemple :\nimport ImageWMS from 'ol/source/ImageWMS.js';\nimport Map from 'ol/Map.js';\nimport OSM from 'ol/source/OSM.js';\nimport View from 'ol/View.js';\nimport {Image as ImageLayer, Tile as TileLayer} from 'ol/layer.js';\n\nconst layers = [\n  new TileLayer({\n    source: new OSM(),\n  }),\n  new ImageLayer({\n    extent: [-13884991, 2870341, -7455066, 6338219],\n    source: new ImageWMS({\n      url: 'https://ahocevar.com/geoserver/wms',\n      params: {'LAYERS': 'topp:states'},\n      ratio: 1,\n      serverType: 'geoserver',\n    }),\n  }),\n];\nconst map = new Map({\n  layers: layers,\n  target: 'map',\n  view: new View({\n    center: [-10997148, 4569099],\n    zoom: 4,\n  }),\n});"
+  },
+  {
+    "objectID": "cours/geonum/04_diapos_cycle_dev.html#on-ajoute-notre-première-couche-ensemble-11",
+    "href": "cours/geonum/04_diapos_cycle_dev.html#on-ajoute-notre-première-couche-ensemble-11",
+    "title": "Développer avec NodeJS et OpenLayers",
+    "section": "On ajoute notre première couche ensemble",
+    "text": "On ajoute notre première couche ensemble\nDe quoi j’ai besoin pour ajouter une couche WMS à ma carte ?\n\nIl nous faut une source pour le flux WMS qu’on crée avec l’objet ImageWMS (documentation)\nIl nous faut un objet ImageLayer pour créer notre couche à partir de notre source\nIl nous faut un objet Map (déjà créé dans notre cas) auquel ajouter la couche\n\n\nMa proposition de code pour créer une couche (en retirant les éléments superflus pour simplifier) :\nconst ma_source = new ImageWMS({\n  url: '&lt;lien_vers_mon_serveur&gt;',\n  params: {'LAYERS': '&lt;espace&gt;:&lt;couche&gt;'},\n  serverType: 'geoserver',\n});\n\nconst ma_couche = new ImageLayer({\n  source: ma_source,\n});\n\n\nOn pourrait aussi l’écrire en imbriquant tout comme dans l’exemple, mais je préfère séparer les éléments, je trouve ça moins confus (surtout quand on apprend).\nconst ma_couche = new ImageLayer({\n  source: new ImageWMS({\n    url: '&lt;lien_vers_mon_serveur&gt;',\n    params: {'LAYERS': '&lt;espace&gt;:&lt;couche&gt;'},\n    serverType: 'geoserver',\n  }),\n});"
+  },
+  {
+    "objectID": "cours/geonum/04_diapos_cycle_dev.html#on-ajoute-notre-première-couche-ensemble-12",
+    "href": "cours/geonum/04_diapos_cycle_dev.html#on-ajoute-notre-première-couche-ensemble-12",
+    "title": "Développer avec NodeJS et OpenLayers",
+    "section": "On ajoute notre première couche ensemble",
+    "text": "On ajoute notre première couche ensemble\nIl nous manque un dernier détail : les imports. Si vous utilisez le code tel quel, vous allez avoir des messages d’erreur indiquant que les fonctions ne sont pas trouvées. Vous pouvez trouver les imports de trois manières :\n\nvous regardez les imports dans l’exemple OpenLayers et vous récupérez ceux dont vous avez besoin (lien)\nvous allez voir la documentation de ImageWMS par exemple et la première ligne vous indique comment importer le module dans votre code (lien)\nsi votre éditeur de code est bien fichu, il peut lui-même ajouter un import quand vous appelez un constructeur ou une méthode dans votre code\n\n👆 D’ailleurs, n’oubliez pas que les import doivent toujours être déclarés tout en haut du document !"
+  },
+  {
+    "objectID": "cours/geonum/04_diapos_cycle_dev.html#on-ajoute-notre-première-couche-ensemble-13",
+    "href": "cours/geonum/04_diapos_cycle_dev.html#on-ajoute-notre-première-couche-ensemble-13",
+    "title": "Développer avec NodeJS et OpenLayers",
+    "section": "On ajoute notre première couche ensemble",
+    "text": "On ajoute notre première couche ensemble\nVoici mon résultat pour importer la couche de l’exemple d’OpenLayers :\nimport './style.css';\nimport {Map, View} from 'ol';\nimport { ImageWMS } from 'ol/source';\nimport TileLayer from 'ol/layer/Tile';\nimport ImageLayer from 'ol/layer/Image';\nimport OSM from 'ol/source/OSM';\n\nconst couche_osm = new TileLayer({ source: new OSM() });\n\nconst ma_source = new ImageWMS({\n  url: 'https://ahocevar.com/geoserver/wms',\n  params: { 'LAYERS' : 'topp:states' },\n  serverType: 'geoserver',\n});\n\nconst ma_couche = new ImageLayer({\n  source: ma_source,\n});\n\nconst map = new Map({\n  target: 'map',\n  layers: [ couche_osm, ma_couche ],\n  view: new View({\n    center: [0, 0],\n    zoom: 2\n  })\n});"
+  },
+  {
+    "objectID": "cours/geonum/04_diapos_cycle_dev.html#on-ajoute-notre-première-couche-ensemble-14",
+    "href": "cours/geonum/04_diapos_cycle_dev.html#on-ajoute-notre-première-couche-ensemble-14",
+    "title": "Développer avec NodeJS et OpenLayers",
+    "section": "On ajoute notre première couche ensemble",
+    "text": "On ajoute notre première couche ensemble\nEt voilà ! Bravo, vous êtes prêts pour développer votre application OpenLayers.\nSi vous avez des questions, c’est le moment !"
+  },
+  {
+    "objectID": "cours/geonum/04_diapos_cycle_dev.html#à-vous",
+    "href": "cours/geonum/04_diapos_cycle_dev.html#à-vous",
+    "title": "Développer avec NodeJS et OpenLayers",
+    "section": "À vous !",
+    "text": "À vous !\nVous allez pouvoir commencer le TP suivant pour commencer à ajouter vos couches dans votre application OpenLayers.\nC’est parti !"
+  },
+  {
+    "objectID": "cours/geonum/05_cours_ol_ajout_couches.html",
+    "href": "cours/geonum/05_cours_ol_ajout_couches.html",
+    "title": "Ajouter des couches",
+    "section": "",
+    "text": "Ajouter des couches à ma carte (WMS, WFS, GeoJSON)\nLes fonctions de base pour ajouter les couches : map.addLayer() et ses dérivés\nStyliser mes couches\nAjouter une légende",
+    "crumbs": [
+      "Ajouter des couches"
+    ]
+  },
+  {
+    "objectID": "cours/geonum/05_cours_ol_ajout_couches.html#objectifs-de-la-session",
+    "href": "cours/geonum/05_cours_ol_ajout_couches.html#objectifs-de-la-session",
+    "title": "Ajouter des couches",
+    "section": "",
+    "text": "Ajouter des couches à ma carte (WMS, WFS, GeoJSON)\nLes fonctions de base pour ajouter les couches : map.addLayer() et ses dérivés\nStyliser mes couches\nAjouter une légende",
+    "crumbs": [
+      "Ajouter des couches"
+    ]
+  },
+  {
+    "objectID": "cours/geonum/05_cours_ol_ajout_couches.html#supports",
+    "href": "cours/geonum/05_cours_ol_ajout_couches.html#supports",
+    "title": "Ajouter des couches",
+    "section": "Supports",
+    "text": "Supports\nPas de support spécifique pour ce cours, référez-vous aux diapos du cours précedent pour le code détaillé d’affichage des couches.",
+    "crumbs": [
+      "Ajouter des couches"
+    ]
+  },
+  {
+    "objectID": "cours/geonum/05_cours_ol_ajout_couches.html#tp-ajouter-mes-couches",
+    "href": "cours/geonum/05_cours_ol_ajout_couches.html#tp-ajouter-mes-couches",
+    "title": "Ajouter des couches",
+    "section": "TP – Ajouter MES couches",
+    "text": "TP – Ajouter MES couches\n\nImporter une couche depuis mon GeoServer (version WMS)\nN’oubliez pas de créer une nouvelle branche git sur laquelle travailler ! Si vous avez un doute sur la méthode, référez-vous à “Développer avec NodeJS et OpenLayers” (Section “Cycle de développement”).\nEnsuite, vérifiez que vos containers Docker tournent toujours. Pour ça, rendez-vous sur http://localhost:8080/geoserver/ (ou le bon port depuis votre codespace) et vérifiez que vous voyez bien l’interface de GeoServer. Sinon, démarrez la stack depuis Docker Desktop ou bien ouvrez un terminal à la racine de votre projet et tapez docker compose up -d.\nOn souhaite maintenant ajouter une couche OpenLayers depuis notre GeoServer.\nVous avez une impression de déjà-vu ? Normal ! Si vous avez bien suivi le TP précédent, ce sera un jeu d’enfant pour vous. Pour vous aider, je vous remets ici quelques éléments :\n\nLe jeu de données land_matrix_mines à télécharger\nLe fichier de style SLD des couches à copier ci-dessous (vous n’êtes pas obligés d’utiliser ceux-ci !)\n\n\n\n\n\n\n\nNoteSLD pour “deals”\n\n\n\n\n\n&lt;?xml version=\"1.0\" encoding=\"UTF-8\"?&gt;\n&lt;StyledLayerDescriptor xmlns=\"http://www.opengis.net/sld\" xmlns:se=\"http://www.opengis.net/se\" xmlns:ogc=\"http://www.opengis.net/ogc\" xsi:schemaLocation=\"http://www.opengis.net/sld http://schemas.opengis.net/sld/1.1.0/StyledLayerDescriptor.xsd\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" version=\"1.1.0\"&gt;\n  &lt;NamedLayer&gt;\n    &lt;se:Name&gt;gpkg_land_matrix — deals&lt;/se:Name&gt;\n    &lt;UserStyle&gt;\n      &lt;se:Name&gt;gpkg_land_matrix — deals&lt;/se:Name&gt;\n      &lt;se:FeatureTypeStyle&gt;\n        &lt;se:Rule&gt;\n          &lt;se:Name&gt;Deal&lt;/se:Name&gt;\n          &lt;se:PointSymbolizer&gt;\n            &lt;se:Graphic&gt;\n              &lt;se:Mark&gt;\n                &lt;se:WellKnownName&gt;circle&lt;/se:WellKnownName&gt;\n                &lt;se:Fill&gt;\n                  &lt;se:SvgParameter name=\"fill\"&gt;#ffd157&lt;/se:SvgParameter&gt;\n                &lt;/se:Fill&gt;\n                &lt;se:Stroke&gt;\n                  &lt;se:SvgParameter name=\"stroke\"&gt;#232323&lt;/se:SvgParameter&gt;\n                  &lt;se:SvgParameter name=\"stroke-width\"&gt;0.5&lt;/se:SvgParameter&gt;\n                &lt;/se:Stroke&gt;\n              &lt;/se:Mark&gt;\n              &lt;se:Size&gt;7&lt;/se:Size&gt;\n            &lt;/se:Graphic&gt;\n          &lt;/se:PointSymbolizer&gt;\n        &lt;/se:Rule&gt;\n      &lt;/se:FeatureTypeStyle&gt;\n    &lt;/UserStyle&gt;\n  &lt;/NamedLayer&gt;\n&lt;/StyledLayerDescriptor&gt;\n\n\n\n\n\n\n\n\n\nNoteSLD pour “deals_by_country”\n\n\n\n\n\n&lt;?xml version=\"1.0\" encoding=\"UTF-8\"?&gt;\n&lt;StyledLayerDescriptor xmlns=\"http://www.opengis.net/sld\" xmlns:se=\"http://www.opengis.net/se\" xmlns:ogc=\"http://www.opengis.net/ogc\" xsi:schemaLocation=\"http://www.opengis.net/sld http://schemas.opengis.net/sld/1.1.0/StyledLayerDescriptor.xsd\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" version=\"1.1.0\"&gt;\n  &lt;NamedLayer&gt;\n    &lt;se:Name&gt;gpkg_land_matrix — deals_by_country&lt;/se:Name&gt;\n    &lt;UserStyle&gt;\n      &lt;se:Name&gt;gpkg_land_matrix — deals_by_country&lt;/se:Name&gt;\n      &lt;se:FeatureTypeStyle&gt;\n        &lt;se:Rule&gt;\n          &lt;se:Name&gt;Single symbol&lt;/se:Name&gt;\n          &lt;se:PolygonSymbolizer&gt;\n            &lt;se:Fill&gt;\n              &lt;se:SvgParameter name=\"fill\"&gt;#fdbf6f&lt;/se:SvgParameter&gt;\n              &lt;se:SvgParameter name=\"fill-opacity\"&gt;0.35&lt;/se:SvgParameter&gt;\n            &lt;/se:Fill&gt;\n            &lt;se:Stroke&gt;\n              &lt;se:SvgParameter name=\"stroke\"&gt;#232323&lt;/se:SvgParameter&gt;\n              &lt;se:SvgParameter name=\"stroke-width\"&gt;1&lt;/se:SvgParameter&gt;\n              &lt;se:SvgParameter name=\"stroke-linejoin\"&gt;bevel&lt;/se:SvgParameter&gt;\n            &lt;/se:Stroke&gt;\n          &lt;/se:PolygonSymbolizer&gt;\n        &lt;/se:Rule&gt;\n      &lt;/se:FeatureTypeStyle&gt;\n    &lt;/UserStyle&gt;\n  &lt;/NamedLayer&gt;\n&lt;/StyledLayerDescriptor&gt;\n\n\n\nUne fois que vos couches sont (à nouveau) importées dans votre GeoServer et que vous parvenez à les visualiser correctement, importez la couche “deals” dans votre application OpenLayers. Il doit s’agir d’une nouvelle couche : ne remplacez pas celle de l’exemple que nous venons d’afficher !\nPour rappel, vous pouvez ouvrir l’outil de développement de votre navigateur avec la touche F12 et vous verrez les messages d’erreur dans l’onglet Console. C’est eux qui vous diront ce qui ne va pas dans le code.\nAu besoin, vous pouvez utiliser une fusée de détresse, mais comme pour les vraies, c’est mieux de les allumer quand on en a besoin et pas juste parce qu’on est curieux.\n\n\n\n\n\n\nImportantFusée de détresse : comment trouver l’url qui pointe vers mon service wms ?\n\n\n\n\n\n\n\n\n\n\n\nPrévisualisez votre couche dans GeoServer\nCopiez l’URL qui est dans la barre de votre navigateur\nSupprimez tout ce qui est après le “?” et votre URL devrait se terminer par “wms”, par exemple : “http://localhost:8080/geoserver/land_matrix/wms”\n\n\n\n\n\n\n\n\n\n\nImportantFusée de détresse : comment trouver le nom de mon espace et de ma couche ?\n\n\n\n\n\n\n\n\n\n\n\nAllez dans “Couches” ou “Prévisualisation de la couche” dans GeoServer\nTrouvez votre couche dans la liste et regardez la colonne “Nom”\nLa première partie du nom (avant les “:”) correspond à l’espace et la seconde partie au nom de la couche, par exemple : “land_matrix:deals”\n\n\n\n\n\n\n\n\n\n\nImportantFusée de détresse : J’ai créé ma couche mais elle n’apparaît pas sur la carte\n\n\n\n\n\n\n\n\n\n\nVous pensez avoir bien créé votre source ImageWMS et votre couche ImageLayer mais il n’y a rien sur la carte et pas de message d’erreur ?\nVérifiez que vous avez bien ajouté votre couche dans la propriété layers: de votre objet map ! Pour rappel, pour ajouter un élément à un tableau (“array”) en JavaScript, il faut séparer ces éléments par des virgules.\n\n\n\nSi vous avez atteint cette ligne, bravo ! Ensuite, ajoutez les couches “deals_by_country” et “deals_by_country_centroid” à la carte.\n\n\nImporter une couche depuis mon GeoServer (version WFS)\nLes images, c’est bien, mais peut-être qu’on voudrait plutôt récupérer les features de notre couche et les styliser directement dans l’application pour ajouter plus d’interaction.\nNotre objectif va être d’afficher notre couche dealsByCountryCentroid et de la styliser pour afficher des cercles proportionnels. Et vous allez voir que récupérer une couche WFS avec OpenLayers, c’est du gâteau.\nJe vous donne la structure du code à écrire dans main.js. N’oubliez pas que les éléments encadrés par des chevrons \"&lt;un_truc&gt;\" doivent être remplacés par une vraie valeur. Par exemple, si je vous écris const formation = \"&lt;ma_formation&gt;\", vous devrez mettre dans votre code const formation = \"geonum\". Facile ! Voilà donc le snippet de base :\n// N’oubliez pas de mettre un commentaire pour m’expliquer ce que vous faites\nconst sourceCentroid = new VectorSource({\n  format: new GeoJSON(),\n  url: '&lt;mon_flux_wfs&gt;'\n});\n\nconst layerCentroid = new VectorLayer({\n  source: sourceCentroid,\n});\n… et les imports à ajouter tout en haut du fichier :\nimport VectorSource from 'ol/source/Vector';\nimport GeoJSON from 'ol/format/GeoJSON.js';\nimport VectorLayer from 'ol/layer/Vector';\nVous remarquez que vous avons un élément &lt;mon_flux_wms&gt; à remplacer. Pour trouver l’URL de ce flux, allez dans votre interface GeoServer, sélectionnez “Prévisualisation de la couche”. Cette fois, au lieu de choisir “OpenLayers” (qui nous donne le flux WMS), allez dans la colonne “Tous les formats” et sélectionnez GeoJSON. Je rappelle qu’on ne travaille plus sur la couche deals mais bien sur la couche dealsByCountryCentroid. Il ne vous reste plus qu’à copier l’URL dans votre navigateur : c’est la valeur de url dans votre VectorSource().\n\n\n\n\n\n\nNoteOups, j’ai oublié de retirer les chevrons “&lt;” en collant mon url\n\n\n\n\n\n\n\n\n\n\n\n\n\nIl ne reste plus qu’une seule étape pour afficher la couche sur la carte. Je vous laisse trouver laquelle !\n\n\n\n\n\n\nNoteAllez, un petit indice ?\n\n\n\n\n\nVous l’avez déjà fait plusieurs fois dans le TP précédent et celui-ci, et c’est souvent une étape qu’on oublie.\n\n\n\n\n\n\n\n\n\n\n\nNoteJe ne trouve vraiment pas…\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nNotePromis, j’ai vraiment cherché !\n\n\n\n\n\nBon, d’accord. Dites-moi, comment se porte l’attribut layers de votre objet map ?\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nUne fois cette étape complétée, la couche devrait apparaître sur votre carte. Super ! Par contre, ça ressemble certainement à des cercles blancs, un peu transparents, avec un contour bleu. Et surtout, ce ne sont pas des cercles proportionnels !\nHeureusement, vous avez été bien attentifs pendant vos cours de Leaflet et vous avez déjà stylisé des couches à partir de donnée GeoJSON, ça devrait être super facile pour vous. Comme la documentation GeoServer n’est pas très claire sur ce point, je vous donne un snippet et je vais vous demander de l’ajuster un peu pour vérifier que vous comprenez bien qui fait quoi.\nD’abord, on importe les éléments de style dont on va avoir besoin :\nimport {Circle, Fill, Stroke, Style} from 'ol/style.js';\nOn commence par créer un style “pas proportionnel” qu’on stocke dans la constante styleCentroid.\nconst styleCentroid = new Style({\n  image: new Circle({\n    radius: 40,\n    fill: new Fill({ color: 'white' }),\n    stroke: new Stroke({ color: 'blue', width: 5 }),\n  }),\n});\nN’oubliez pas d’appeler votre style dans la propriété style de votre VectorLayer ou bien la couche ne changera pas.\nconst layerCentroid = new VectorLayer({\n  source: sourceCentroid,\n  style: styleCentroid    // On a rajouté cette ligne\n});\nAttention à l’ordre dans lequel vous ajoutez les éléments dans le code. N’oubliez pas que pour appeler une constante (ou une variable) comme styleCentroid, il faut avoir défini celle-ci avant !\nRegardez à quoi ressemble la couche maintenant qu’on lui a donné un style. C’est moche, hein ? Et bien c’est à vous de la rendre belle. Modifiez le code pour obtenir quelque chose qui ressemble à ça :\n\n\n\n\n\nNotez que les cercles ne sont pas entièrement opaques. Prenez le temps de vous appliquer, cela vous servira de base pour la suite. Quand vous avez terminé, vous pouvez utiliser ce snippet pour afficher des cercles proportionnels.\nfunction getStyleCentroid(feature) {\n  const nDeals = feature.get('n_deals');\n  const rayon = Math.sqrt(nDeals) * 0.01;\n  const style = new Style({\n    image: new Circle({\n      radius: rayon,\n      fill: new Fill({ color: 'white' }),\n      stroke: new Stroke({ color: 'blue', width: 5 }),\n    }),\n  });\n  return style;\n}\n\nconst layerCentroid = new VectorLayer({\n  source: sourceCentroid,\n  style: getStyleCentroid,\n});\nVous noterez que la différence principale ici est qu’on appelle une fonction et non une constante, et que cette fonction prend feature en argument. En fait, ce qu’il se passe, c’est que la fonction va regarder chaque objet de ma couche (chaque feature) et appliquer les étapes qu’on a définies à l’intérieur.\n\non lit un attribut de notre feature avec la méthode .get()\non calcule un rayon\non définit notre style comme précédemment, mais au lieu d’être une valeur fixe, notre propriété radius prend la valeur de notre rayon\n\nJe suis restée volontairement vague dans ce cas pour ne pas vous souffler toutes les réponses. Comme précédemment, vous allez devoir modifier le snippet de code pour rendre la couche un peu plus élégante. Je vous montre mon exemple, essayez de le reproduire le plus fidèlement possible :\n\n\n\n\n\nUne fois que c’est terminé, il reste un dernier exercice à faire avec ces cercles proportionnels. Vous aurez compris qu’ici, nos cercles sont proportionnels au nombre de deals qui sont enregistrés dans le pays. Maintenant, créez une couche de cercles proportionnels en vous basant sur la surface totale couverte par les deals dans chaque pays.\nOn arrive sur la fin du TP et vous commencez (j’espère) à bien comprendre comment fonctionne notre application donc je ne vous donne pas d’indices. Faites juste attention à bien faire varier la taille des cercles petit à petit : si jamais votre navigateur essaie de dessiner des cercles trop grands, vous avez des chances de faire crasher votre machine (ça m’est peut-être arrivé pendant mes tests et ce serait dommage que ça vous arrive aussi).\n\n\nEt maintenant, le détail qui tue…\nQuand on développe une application, on essaie d’éviter d’utiliser les chemins absolus ou bien d’éviter de les répéter.\n\n\n\n\n\n\nTipChemins absolus, chemins relatifs\n\n\n\nSi vous ne savez pas ce que sont des chemins absolus et chemins relatifs, regardez votre terminal. Vous devriez avoir votre nom et le chemin vers votre geonum_docker. Chez moi, ça ressemble à ça :\nmarie@pop-os:~/Documents/Cours/GeoNum/Webmapping/geonum_docker$\nLa partie ~/Documents/Cours/GeoNum/Webmapping/geonum_docker$ est le chemin absolu vers mon projet geonum_docker. Si je voulais accéder à app, j’aurais deux choix :\n# Utliser le chemin absolu\ncd ~/Documents/Cours/GeoNum/Webmapping/geonum_docker/app\n\n# Utiliser le chemin relatif au répertoire où je me trouve, ici genum_docker\ncd ./app\n\n# ou bien, aussi en relatif\ncd app\n\n\nQuand vous avez appelé votre GeoServer, vous avez utilisé une URL qui pointe vers un chemin absolu sur votre ordinateur (localhost). Le problème, c’est que ce chemin d’accès va changer quand on mettra en ligne notre application (pas celle-ci, mais celle du projet GeoNum).\nAutrement dit, la personne qui devra mettre en ligne votre application devra d’abord démarrer votre GeoServer, puis retourner copier-coller l’URL et aller la modifier partout où vous allez l’utiliser dans votre code. C’est beaucoup trop fastidieux.\nOn va donc utiliser une bonne pratique de code qui va aussi régler ce problème : éviter au maximum de répéter une information qui ne change pas. Vous allez donc pouvoir créer une variable dans laquelle stocker l’URL de votre GeoServer (la partie que vous collez après url quand vous créez une source).\nJe ne vous donne pas la solution ici comme ça faciliterait trop les étapes précédentes, mais j’ai confiance en vous, vous pouvez le faire ! Appelez-moi si vous avez un doute ou que ça ne fonctionne pas.\n\n\nJe suis en avance !\nPas de panique, on n’a pas le temps de s’ennuyer ici ! On va faire un peu de HTML et de CSS. Trouvez comment gagner de l’espace en haut de la page web pour ajouter un titre (avec la balise &lt;h1&gt;) et donnez un joli nom à votre page si ce n’est pas déjà fait !\nEnsuite, expérimentez avec le style de la carte. Vous pouvez arrondir les coins, changer la police du titre, ou pourquoi pas commencer à dégager une zone pour mettre la légende et les options d’affichage des couches.\nVous pourriez aussi relire votre code JavaScript. Est-ce que certaines informations se répètent, est-ce que vous pourriez les mettre dans des variables ?",
+    "crumbs": [
+      "Ajouter des couches"
+    ]
+  },
+  {
+    "objectID": "cours/geonum/05_cours_ol_ajout_couches.html#cest-fini-pour-aujourdhui",
+    "href": "cours/geonum/05_cours_ol_ajout_couches.html#cest-fini-pour-aujourdhui",
+    "title": "Ajouter des couches",
+    "section": "C’est fini pour aujourd’hui !",
+    "text": "C’est fini pour aujourd’hui !\nBien joué ! Maintenant que vous avez une base solide pour votre carte, on va pouvoir ajouter des interactions avec celle-ci au cours des prochaines séances.",
+    "crumbs": [
+      "Ajouter des couches"
+    ]
   },
   {
     "objectID": "posts/dummy_blog_post.html",

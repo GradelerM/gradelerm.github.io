@@ -1,0 +1,142 @@
+---
+title: "OpenLayers – cycle de développement"
+format: html
+---
+
+## Objectifs de la session
+
+- (Re-)Découvrir des outils de développement web et comment les utiliser
+
+- Ajouter une application OpenLayers à notre *stack* Docker
+
+- *Build* et "mettre en production" l’application, servie par un serveur Caddy
+
+- Comprendre la structure du code de l’application OpenLayers
+
+- Ajouter une couche WMS à l’application
+
+## Supports
+
+[Cours : Introduction à OpenLayers et NodeJS](./04_diapos_intro_openlayers.qmd)
+
+[Cours : Cycle de développement](./04_diapos_cycle_dev.qmd){target="_blank"}
+
+## TP – Mise en place d’une application OpenLayers avec NodeJS
+
+### Mise à jour du code
+
+D’abord, on doit s’assurer qu’on récupère les dernières mises à jour depuis le dépôt GitHub source (c’est le mien). Normalement, vous avez créé un *fork* au cours précédent, on va donc lui demander de se mettre à jour avec sa source.
+
+- Ouvrez votre Codespaces ou votre répertoire (si vous travaillez en local) dans VSCode.
+
+- Dans le terminal, à la racine du projet (pas dans `geoserver/` ni dans `app/` !) tapez une par une les commandes suivantes :
+
+``` bash
+git fetch upstream
+git rebase upstream/main
+```
+
+Vous devriez voir apparaître un nouveau fichier appelé `.vite.config.js`.
+
+Si vous le voyez, c’est bon, on peut passer à la suite.
+
+### Création de l’application en NodeJS
+
+On va ajouter l’application dans notre stack existante. Pour ça, retournez dans le dossier dans lequel on a travaillé lors de la dernière séance (celui avec le GeoServer) qui devrait s’appeler `geonum_docker`.
+
+Si un dossier `app` existe déjà, **supprimez-le**. Allez-y, ne soyez pas timides !
+
+Si supprimer `app` avec les moyens classiques (clic droit par exemple) ne fonctionne pas, utilisez la commande `rm` comme ceci :
+
+``` bash
+sudo rm -rf app/
+```
+
+Ensuite, rendez-vous sur le [site officiel d’OpenLayers](https://openlayers.org/) et cherchez la section "Quick Start". Prenez le temps de parcourir la page, elle contient toutes les informations dont vous avez besoin. Ensuite, ouvrez un terminal dans votre dossier `geonum_docker` et tapez la commande suivante :
+
+``` bash
+npm create ol-app app
+```
+
+*Note : elle est un peu différente de celle qui vous est donné sur la page. Cherchez la différence, essayez de comprendre ce qui change.*
+
+Allez chercher un fichier appellé `vite.config.js` dans votre tout nouveau dossier `app`. Ouvez-le, et remplacez le contenu par ce qui se trouve dans `.vite.config.js` (situé à la racine du projet). Si vous avez un doute, voici son contenu :
+
+``` js
+// Replace app/vite.config.js with this
+import { defineConfig } from 'vite';
+
+export default defineConfig({
+  server: {
+    host: true,
+    port: 5173,
+    proxy: {
+      '/geoserver': {
+        target: 'http://localhost:8080',
+        changeOrigin: true,
+      },
+    },
+  },
+});
+```
+
+Ensuite, déplacez-vous dans le dossier `app` :
+
+``` bash
+cd app
+```
+
+Ensuite, on doit *build* notre application pour que notre serveur de production (Caddy) puisse lire le contenu de l’application.
+
+``` bash
+npm run build
+```
+
+::: callout-important
+## Point diapos tous ensemble sur le cycle de développement
+:::
+
+### Le cycle de développement
+
+Comme on l’a vu à l’instant en cours, le développement d’une application est un cycle. Si on le simplifie, on a une boucle qui alterne *développement \> tests \> production*.
+
+```{mermaid}
+flowchart LR
+    dev("Développement") --> tests
+    tests("Tests") --> dev
+    tests --> prod("Production")
+    prod --> dev
+```
+
+- **Développement :** on ajoute de nouveaux éléments à l’application.
+
+- **Tests :** on teste les nouvelles fonctionnalités. Si on trouve des bugs ou des choses à améliorer, on retourne à la phase de développement.
+
+- **Production :** si notre application a passé tous les tests, alors elle est prête à accueillir définitivement les nouveaux éléments qu’on a développés.
+
+Pour accéder au serveur de développement (pour développer les nouveaux éléments et faire les tests) :
+
+``` bash
+npm start
+```
+
+Pour *build* notre application qui est stable et prête à être mise en production :
+
+``` bash
+npm run build
+```
+
+Pour rappel, si vous voulez voir le résultats de votre build, il faut lancer votre *stack* docker pour que votre serveur web (Caddy) puisse servir votre application.
+
+``` bash
+cd .. # Pour revenir à la racine de geonum_docker
+docker compose up -d
+```
+
+Accédez à votre <http://localhost/> pour voir l’application en production.
+
+## TP – J’ajoute ma première couche à l’application
+
+Avant d’aller plus loin, on va prendre le temps de comprendre comment est structuré le code de notre application et quels outils sont à notre disposition pour coder. Ensuite, on ajoutera la première couche de données ensemble.
+
+Tous les éléments de ce TP se trouvent dans les diapos, alors soyez attentifs !
