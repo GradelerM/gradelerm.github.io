@@ -206,6 +206,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  <span class="menu-text">Ajouter des couches</span></a>
   </div>
 </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../cours/geonum/06_cours_interactions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Interactions carte-interface</span></a>
+  </div>
+</li>
     </ul>
     </div>
 </nav>
@@ -222,7 +228,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <ul class="collapse">
   <li><a href="#importer-une-couche-depuis-mon-geoserver-version-wms" id="toc-importer-une-couche-depuis-mon-geoserver-version-wms" class="nav-link" data-scroll-target="#importer-une-couche-depuis-mon-geoserver-version-wms">Importer une couche depuis mon GeoServer (version WMS)</a></li>
   <li><a href="#importer-une-couche-depuis-mon-geoserver-version-wfs" id="toc-importer-une-couche-depuis-mon-geoserver-version-wfs" class="nav-link" data-scroll-target="#importer-une-couche-depuis-mon-geoserver-version-wfs">Importer une couche depuis mon GeoServer (version WFS)</a></li>
-  <li><a href="#et-maintenant-le-détail-qui-tue" id="toc-et-maintenant-le-détail-qui-tue" class="nav-link" data-scroll-target="#et-maintenant-le-détail-qui-tue">Et maintenant, le détail qui tue…</a></li>
   <li><a href="#je-suis-en-avance" id="toc-je-suis-en-avance" class="nav-link" data-scroll-target="#je-suis-en-avance">Je suis en avance&nbsp;!</a></li>
   </ul></li>
   <li><a href="#cest-fini-pour-aujourdhui" id="toc-cest-fini-pour-aujourdhui" class="nav-link" data-scroll-target="#cest-fini-pour-aujourdhui">C’est fini pour aujourd’hui&nbsp;!</a></li>
@@ -268,8 +273,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="anchored" data-anchor-id="tp-ajouter-mes-couches">TP – Ajouter MES couches</h2>
 <section id="importer-une-couche-depuis-mon-geoserver-version-wms" class="level3">
 <h3 class="anchored" data-anchor-id="importer-une-couche-depuis-mon-geoserver-version-wms">Importer une couche depuis mon GeoServer (version WMS)</h3>
-<p>N’oubliez pas de créer une nouvelle branche git sur laquelle travailler&nbsp;! Si vous avez un doute sur la méthode, référez-vous à “Développer avec NodeJS et OpenLayers” (Section “Cycle de développement”).</p>
-<p><strong>Ensuite, vérifiez que vos containers Docker tournent toujours.</strong> Pour ça, rendez-vous sur <a href="http://localhost:8080/geoserver/" class="uri">http://localhost:8080/geoserver/</a> (ou le bon port depuis votre <em>codespace</em>) et vérifiez que vous voyez bien l’interface de GeoServer. Sinon, démarrez la stack depuis Docker Desktop ou bien ouvrez un terminal à la racine de votre projet et tapez <code>docker compose up -d</code>.</p>
+<p><strong>Commencez par vérifier que vos containers Docker tournent toujours.</strong> Pour ça, rendez-vous sur <a href="http://localhost:8080/geoserver/" class="uri">http://localhost:8080/geoserver/</a> (ou le bon port depuis votre <em>codespace</em>) et vérifiez que vous voyez bien l’interface de GeoServer. Sinon, démarrez la stack depuis Docker Desktop ou bien ouvrez un terminal à la racine de votre projet et tapez <code>docker compose up -d</code>.</p>
+<p><strong>Ensuite, démarrez votre serveur de développement.</strong> Pour rappel, utilisez <code>cd app</code> pour vous déplacer dans votre application et démarrez le serveur avec <code>npm start</code>.</p>
 <p><strong>On souhaite maintenant ajouter une couche OpenLayers depuis notre GeoServer.</strong></p>
 <p>Vous avez une impression de déjà-vu&nbsp;? Normal&nbsp;! Si vous avez bien suivi le TP précédent, ce sera un jeu d’enfant pour vous. Pour vous aider, je vous remets ici quelques éléments&nbsp;:</p>
 <ul>
@@ -362,6 +367,34 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <p>Une fois que vos couches sont (à nouveau) importées dans votre GeoServer et que vous parvenez à les visualiser correctement, <strong>importez la couche “deals” dans votre application OpenLayers.</strong> Il doit s’agir d’une <strong>nouvelle couche</strong>&nbsp;: ne remplacez pas celle de l’exemple que nous venons d’afficher&nbsp;!</p>
 <p>Pour rappel, vous pouvez ouvrir l’outil de développement de votre navigateur avec la touche <code>F12</code> et vous verrez les messages d’erreur dans l’onglet <code>Console</code>. C’est eux qui vous diront ce qui ne va pas dans le code.</p>
+<p>Voici pour vous guider le code que nous avons vu ensemble pendant le TP précédent (voir diapos) :</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> <span class="st">'./style.css'</span><span class="op">;</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> {<span class="bu">Map</span><span class="op">,</span> View} <span class="im">from</span> <span class="st">'ol'</span><span class="op">;</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> { ImageWMS } <span class="im">from</span> <span class="st">'ol/source'</span><span class="op">;</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> TileLayer <span class="im">from</span> <span class="st">'ol/layer/Tile'</span><span class="op">;</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> ImageLayer <span class="im">from</span> <span class="st">'ol/layer/Image'</span><span class="op">;</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> OSM <span class="im">from</span> <span class="st">'ol/source/OSM'</span><span class="op">;</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> couche_osm <span class="op">=</span> <span class="kw">new</span> <span class="fu">TileLayer</span>({ <span class="dt">source</span><span class="op">:</span> <span class="kw">new</span> <span class="fu">OSM</span>() })<span class="op">;</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> ma_source <span class="op">=</span> <span class="kw">new</span> <span class="fu">ImageWMS</span>({</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>  <span class="dt">url</span><span class="op">:</span> <span class="st">'https://ahocevar.com/geoserver/wms'</span><span class="op">,</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>  <span class="dt">params</span><span class="op">:</span> { <span class="st">'LAYERS'</span> <span class="op">:</span> <span class="st">'topp:states'</span> }<span class="op">,</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>  <span class="dt">serverType</span><span class="op">:</span> <span class="st">'geoserver'</span><span class="op">,</span></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>})<span class="op">;</span></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> ma_couche <span class="op">=</span> <span class="kw">new</span> <span class="fu">ImageLayer</span>({</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>  <span class="dt">source</span><span class="op">:</span> ma_source<span class="op">,</span></span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>})<span class="op">;</span></span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> map <span class="op">=</span> <span class="kw">new</span> <span class="bu">Map</span>({</span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>  <span class="dt">target</span><span class="op">:</span> <span class="st">'map'</span><span class="op">,</span></span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>  <span class="dt">layers</span><span class="op">:</span> [ couche_osm<span class="op">,</span> ma_couche ]<span class="op">,</span></span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>  <span class="dt">view</span><span class="op">:</span> <span class="kw">new</span> <span class="fu">View</span>({</span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>    <span class="dt">center</span><span class="op">:</span> [<span class="dv">0</span><span class="op">,</span> <span class="dv">0</span>]<span class="op">,</span></span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>    <span class="dt">zoom</span><span class="op">:</span> <span class="dv">2</span></span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a>  })</span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a>})<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Au besoin, vous pouvez utiliser une fusée de détresse, mais comme pour les vraies, c’est mieux de les allumer <strong>quand on en a besoin</strong> et pas juste parce qu’on est curieux.</p>
 <div class="callout callout-style-default callout-important callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
@@ -383,7 +416,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <ul>
 <li><p>Prévisualisez votre couche dans GeoServer</p></li>
 <li><p>Copiez l’URL qui est dans la barre de votre navigateur</p></li>
-<li><p>Supprimez tout ce qui est après le “?” et votre URL devrait se terminer par “wms”, par exemple&nbsp;: “<a href="http://localhost:8080/geoserver/land_matrix/wms'">http://localhost:8080/geoserver/land_matrix/wms</a>”</p></li>
+<li><p>Supprimez tout ce qui est avant <code>/geoserver</code> après le “?” et votre URL devrait se terminer par “wms”, par exemple&nbsp;: “<a href="../../geoserver/land_matrix/wms'">/geoserver/land_matrix/wms</a>”</p></li>
 </ul>
 </div>
 </div>
@@ -435,27 +468,30 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
-<p>Si vous avez atteint cette ligne, bravo&nbsp;! Ensuite, ajoutez les couches “deals_by_country” et “deals_by_country_centroid” à la carte.</p>
+<p>Si vous avez atteint cette ligne, <em>bravo</em>&nbsp;! Ensuite, ajoutez la couche “deals_by_country” à la carte.</p>
+<p>À la fin de cette section, vous devriez voir à la fois les couches “deals” et “deals_by_country” sur votre carte.</p>
 </section>
 <section id="importer-une-couche-depuis-mon-geoserver-version-wfs" class="level3">
 <h3 class="anchored" data-anchor-id="importer-une-couche-depuis-mon-geoserver-version-wfs">Importer une couche depuis mon GeoServer (version WFS)</h3>
-<p>Les images, c’est bien, mais peut-être qu’on voudrait plutôt récupérer les features de notre couche et les styliser directement dans l’application pour ajouter plus d’interaction.</p>
-<p>Notre objectif va être d’afficher notre couche <code>dealsByCountryCentroid</code> et de la styliser pour afficher des cercles proportionnels. Et vous allez voir que récupérer une couche WFS avec OpenLayers, c’est du gâteau.</p>
+<p>Les images, c’est bien, mais peut-être qu’on voudrait plutôt récupérer les features de notre couche et les styliser directement dans l’application.</p>
+<p>Notre objectif va être d’afficher notre couche <code>deals_by_country_centroid</code> et de la styliser pour afficher des cercles proportionnels. Et vous allez voir que récupérer une couche WFS avec OpenLayers, c’est du gâteau.</p>
 <p>Je vous donne la structure du code à écrire dans <code>main.js</code>. N’oubliez pas que les éléments encadrés par des chevrons <code>"&lt;un_truc&gt;"</code> doivent être remplacés par une vraie valeur. Par exemple, si je vous écris <code>const formation = "&lt;ma_formation&gt;"</code>, vous devrez mettre dans votre code <code>const formation = "geonum"</code>. Facile&nbsp;! Voilà donc le snippet de base&nbsp;:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode javascript code-with-copy"><code class="sourceCode javascript"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co">// N’oubliez pas de mettre un commentaire pour m’expliquer ce que vous faites</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> sourceCentroid <span class="op">=</span> <span class="kw">new</span> <span class="fu">VectorSource</span>({</span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">format</span><span class="op">:</span> <span class="kw">new</span> <span class="fu">GeoJSON</span>()<span class="op">,</span></span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">url</span><span class="op">:</span> <span class="st">'&lt;mon_flux_wfs&gt;'</span></span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>})<span class="op">;</span></span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> layerCentroid <span class="op">=</span> <span class="kw">new</span> <span class="fu">VectorLayer</span>({</span>
-<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>  <span class="dt">source</span><span class="op">:</span> sourceCentroid<span class="op">,</span></span>
-<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>})<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode javascript code-with-copy"><code class="sourceCode javascript"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co">// N’oubliez pas de mettre un commentaire pour m’expliquer ce que vous faites</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> source_centroid <span class="op">=</span> <span class="kw">new</span> <span class="fu">VectorSource</span>({</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">format</span><span class="op">:</span> <span class="kw">new</span> <span class="fu">GeoJSON</span>()<span class="op">,</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">url</span><span class="op">:</span> <span class="st">'&lt;mon_flux_wfs&gt;'</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>})<span class="op">;</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> layer_centroid <span class="op">=</span> <span class="kw">new</span> <span class="fu">VectorLayer</span>({</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>  <span class="dt">source</span><span class="op">:</span> source_centroid<span class="op">,</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>})<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>… et les imports à ajouter tout en haut du fichier&nbsp;:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode javascript code-with-copy"><code class="sourceCode javascript"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> VectorSource <span class="im">from</span> <span class="st">'ol/source/Vector'</span><span class="op">;</span></span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> GeoJSON <span class="im">from</span> <span class="st">'ol/format/GeoJSON.js'</span><span class="op">;</span></span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> VectorLayer <span class="im">from</span> <span class="st">'ol/layer/Vector'</span><span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Vous remarquez que vous avons un élément <code>&lt;mon_flux_wms&gt;</code> à remplacer. Pour trouver l’URL de ce flux, allez dans votre interface GeoServer, sélectionnez “Prévisualisation de la couche”. Cette fois, au lieu de choisir “OpenLayers” (qui nous donne le flux WMS), allez dans la colonne “Tous les formats” et sélectionnez GeoJSON. <strong>Je rappelle qu’on ne travaille plus sur la couche <code>deals</code> mais bien sur la couche <code>dealsByCountryCentroid</code>.</strong> Il ne vous reste plus qu’à copier l’URL dans votre navigateur&nbsp;: c’est la valeur de <code>url</code> dans votre <code>VectorSource()</code>.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode javascript code-with-copy"><code class="sourceCode javascript"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> VectorSource <span class="im">from</span> <span class="st">'ol/source/Vector'</span><span class="op">;</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> GeoJSON <span class="im">from</span> <span class="st">'ol/format/GeoJSON.js'</span><span class="op">;</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> VectorLayer <span class="im">from</span> <span class="st">'ol/layer/Vector'</span><span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Vous remarquez que vous avons un élément <code>&lt;mon_flux_wms&gt;</code> à remplacer. Pour trouver l’URL de ce flux, allez dans votre interface GeoServer, sélectionnez “Prévisualisation de la couche”. Cette fois, au lieu de choisir “OpenLayers” (qui nous donne le flux WMS), allez dans la colonne “Tous les formats” et sélectionnez GeoJSON. <strong>Je rappelle qu’on ne travaille plus sur la couche <code>deals</code> mais bien sur la couche <code>dealsByCountryCentroid</code>.</strong> Il ne vous reste plus qu’à copier l’URL dans votre navigateur à partir de <code>/geoserver</code>&nbsp;: c’est la valeur de <code>url</code> dans votre <code>VectorSource()</code>.</p>
+<p>Chez moi, ça ressemble à ça :</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="st">'/geoserver/land_matrix/ows?service=WFS&amp;version=1.0.0&amp;request=GetFeature&amp;typeName=land_matrix%3Adeals_by_country_centroid&amp;outputFormat=application%2Fjson&amp;maxFeatures=50'</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -542,52 +578,70 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Une fois cette étape complétée, la couche devrait apparaître sur votre carte. Super&nbsp;! Par contre, ça ressemble certainement à des cercles blancs, un peu transparents, avec un contour bleu. Et surtout, ce ne sont pas des cercles proportionnels&nbsp;!</p>
 <p>Heureusement, vous avez été bien attentifs pendant vos cours de Leaflet et vous avez déjà stylisé des couches à partir de donnée GeoJSON, ça devrait être super facile pour vous. Comme la documentation GeoServer n’est pas très claire sur ce point, je vous donne un snippet et je vais vous demander de l’ajuster un peu pour vérifier que vous comprenez bien qui fait quoi.</p>
 <p>D’abord, on importe les éléments de style dont on va avoir besoin&nbsp;:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode javascript code-with-copy"><code class="sourceCode javascript"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> {Circle<span class="op">,</span> Fill<span class="op">,</span> Stroke<span class="op">,</span> Style} <span class="im">from</span> <span class="st">'ol/style.js'</span><span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>On commence par créer un style “pas proportionnel” qu’on stocke dans la constante <code>styleCentroid</code>.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode javascript code-with-copy"><code class="sourceCode javascript"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> styleCentroid <span class="op">=</span> <span class="kw">new</span> <span class="fu">Style</span>({</span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">image</span><span class="op">:</span> <span class="kw">new</span> <span class="fu">Circle</span>({</span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">radius</span><span class="op">:</span> <span class="dv">40</span><span class="op">,</span></span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>    <span class="dt">fill</span><span class="op">:</span> <span class="kw">new</span> <span class="fu">Fill</span>({ <span class="dt">color</span><span class="op">:</span> <span class="st">'white'</span> })<span class="op">,</span></span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>    <span class="dt">stroke</span><span class="op">:</span> <span class="kw">new</span> <span class="fu">Stroke</span>({ <span class="dt">color</span><span class="op">:</span> <span class="st">'blue'</span><span class="op">,</span> <span class="dt">width</span><span class="op">:</span> <span class="dv">5</span> })<span class="op">,</span></span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>  })<span class="op">,</span></span>
-<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>})<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode javascript code-with-copy"><code class="sourceCode javascript"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> {Circle<span class="op">,</span> Fill<span class="op">,</span> Stroke<span class="op">,</span> Style} <span class="im">from</span> <span class="st">'ol/style.js'</span><span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>On commence par créer un style “pas proportionnel” qu’on stocke dans la constante <code>style_centroid</code>.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode javascript code-with-copy"><code class="sourceCode javascript"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> style_centroid <span class="op">=</span> <span class="kw">new</span> <span class="fu">Style</span>({</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">image</span><span class="op">:</span> <span class="kw">new</span> <span class="fu">Circle</span>({</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">radius</span><span class="op">:</span> <span class="dv">40</span><span class="op">,</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>    <span class="dt">fill</span><span class="op">:</span> <span class="kw">new</span> <span class="fu">Fill</span>({ <span class="dt">color</span><span class="op">:</span> <span class="st">'white'</span> })<span class="op">,</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>    <span class="dt">stroke</span><span class="op">:</span> <span class="kw">new</span> <span class="fu">Stroke</span>({ <span class="dt">color</span><span class="op">:</span> <span class="st">'blue'</span><span class="op">,</span> <span class="dt">width</span><span class="op">:</span> <span class="dv">5</span> })<span class="op">,</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>  })<span class="op">,</span></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>})<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>N’oubliez pas d’appeler votre style dans la propriété <code>style</code> de votre <code>VectorLayer</code> ou bien la couche ne changera pas.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode javascript code-with-copy"><code class="sourceCode javascript"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> layerCentroid <span class="op">=</span> <span class="kw">new</span> <span class="fu">VectorLayer</span>({</span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">source</span><span class="op">:</span> sourceCentroid<span class="op">,</span></span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">style</span><span class="op">:</span> styleCentroid    <span class="co">// On a rajouté cette ligne</span></span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>})<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Attention à l’ordre dans lequel vous ajoutez les éléments dans le code. N’oubliez pas que pour appeler une constante (ou une variable) comme <code>styleCentroid</code>, il faut avoir défini celle-ci avant&nbsp;!</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode javascript code-with-copy"><code class="sourceCode javascript"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> layer_centroid <span class="op">=</span> <span class="kw">new</span> <span class="fu">VectorLayer</span>({</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">source</span><span class="op">:</span> source_centroid<span class="op">,</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">style</span><span class="op">:</span> style_centroid    <span class="co">// On a rajouté cette ligne</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>})<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Attention à l’ordre dans lequel vous ajoutez les éléments dans le code. N’oubliez pas que pour appeler une constante (ou une variable) comme <code>style_centroid</code>, il faut avoir défini celle-ci avant&nbsp;!</p>
 <p>Regardez à quoi ressemble la couche maintenant qu’on lui a donné un style. <strong>C’est moche, hein&nbsp;?</strong> Et bien c’est à vous de la rendre belle. Modifiez le code pour obtenir quelque chose qui ressemble à ça&nbsp;:</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="media/ol_styling_circles.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Couche de cercles oranges sur OpenLayers"></p>
 </figure>
 </div>
-<p>Notez que les cercles ne sont pas entièrement opaques. Prenez le temps de vous appliquer, cela vous servira de base pour la suite. <strong>Quand vous avez terminé</strong>, vous pouvez utiliser ce snippet pour afficher des cercles proportionnels.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode javascript code-with-copy"><code class="sourceCode javascript"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span> <span class="fu">getStyleCentroid</span>(feature) {</span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> nDeals <span class="op">=</span> feature<span class="op">.</span><span class="fu">get</span>(<span class="st">'n_deals'</span>)<span class="op">;</span></span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> rayon <span class="op">=</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">sqrt</span>(nDeals) <span class="op">*</span> <span class="fl">0.01</span><span class="op">;</span></span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> style <span class="op">=</span> <span class="kw">new</span> <span class="fu">Style</span>({</span>
-<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>    <span class="dt">image</span><span class="op">:</span> <span class="kw">new</span> <span class="fu">Circle</span>({</span>
-<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>      <span class="dt">radius</span><span class="op">:</span> rayon<span class="op">,</span></span>
-<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>      <span class="dt">fill</span><span class="op">:</span> <span class="kw">new</span> <span class="fu">Fill</span>({ <span class="dt">color</span><span class="op">:</span> <span class="st">'white'</span> })<span class="op">,</span></span>
-<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>      <span class="dt">stroke</span><span class="op">:</span> <span class="kw">new</span> <span class="fu">Stroke</span>({ <span class="dt">color</span><span class="op">:</span> <span class="st">'blue'</span><span class="op">,</span> <span class="dt">width</span><span class="op">:</span> <span class="dv">5</span> })<span class="op">,</span></span>
-<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>    })<span class="op">,</span></span>
-<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>  })<span class="op">;</span></span>
-<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> style<span class="op">;</span></span>
-<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> layerCentroid <span class="op">=</span> <span class="kw">new</span> <span class="fu">VectorLayer</span>({</span>
-<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a>  <span class="dt">source</span><span class="op">:</span> sourceCentroid<span class="op">,</span></span>
-<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a>  <span class="dt">style</span><span class="op">:</span> getStyleCentroid<span class="op">,</span></span>
-<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a>})<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Notez que les cercles ne sont pas entièrement opaques. Prenez le temps de vous appliquer, cela vous servira de base pour la suite. <strong>Quand vous avez terminé</strong>, vous pouvez vous inspirer ce snippet pour afficher des cercles proportionnels. Attention à bien conserver votre travail précédent, car si vous copiez-collez simplement ce bout de code, vous aurez de nouveau des cercles moches.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode javascript code-with-copy"><code class="sourceCode javascript"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span> <span class="fu">getStyleCentroid</span>(feature) {</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> nDeals <span class="op">=</span> feature<span class="op">.</span><span class="fu">get</span>(<span class="st">'n_deals'</span>)<span class="op">;</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> rayon <span class="op">=</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">sqrt</span>(nDeals) <span class="op">*</span> <span class="fl">0.01</span><span class="op">;</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> style <span class="op">=</span> <span class="kw">new</span> <span class="fu">Style</span>({</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>    <span class="dt">image</span><span class="op">:</span> <span class="kw">new</span> <span class="fu">Circle</span>({</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>      <span class="dt">radius</span><span class="op">:</span> rayon<span class="op">,</span></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>      <span class="dt">fill</span><span class="op">:</span> <span class="kw">new</span> <span class="fu">Fill</span>({ <span class="dt">color</span><span class="op">:</span> <span class="st">'white'</span> })<span class="op">,</span></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>      <span class="dt">stroke</span><span class="op">:</span> <span class="kw">new</span> <span class="fu">Stroke</span>({ <span class="dt">color</span><span class="op">:</span> <span class="st">'blue'</span><span class="op">,</span> <span class="dt">width</span><span class="op">:</span> <span class="dv">5</span> })<span class="op">,</span></span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>    })<span class="op">,</span></span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>  })<span class="op">;</span></span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> style<span class="op">;</span></span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> layerCentroid <span class="op">=</span> <span class="kw">new</span> <span class="fu">VectorLayer</span>({</span>
+<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a>  <span class="dt">source</span><span class="op">:</span> source_centroid<span class="op">,</span></span>
+<span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a>  <span class="dt">style</span><span class="op">:</span> getStyleCentroid<span class="op">,</span></span>
+<span id="cb10-17"><a href="#cb10-17" aria-hidden="true" tabindex="-1"></a>})<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Vous noterez que la différence principale ici est qu’on appelle une <strong>fonction</strong> et non une constante, et que cette fonction prend <code>feature</code> en argument. En fait, ce qu’il se passe, c’est que la fonction va regarder chaque objet de ma couche (chaque <em>feature</em>) et appliquer les étapes qu’on a définies à l’intérieur.</p>
 <ul>
 <li><p>on lit un attribut de notre <code>feature</code> avec la méthode <code>.get()</code></p></li>
 <li><p>on calcule un rayon</p></li>
 <li><p>on définit notre style comme précédemment, mais au lieu d’être une valeur fixe, notre propriété <code>radius</code> prend la valeur de notre rayon</p></li>
 </ul>
-<p>Je suis restée volontairement vague dans ce cas pour ne pas vous souffler toutes les réponses. Comme précédemment, vous allez devoir modifier le snippet de code pour rendre la couche un peu plus élégante. Je vous montre mon exemple, essayez de le reproduire le plus fidèlement possible&nbsp;:</p>
+<p>Je suis restée volontairement vague dans ce cas pour ne pas vous souffler toutes les réponses. Pendant que vous travaillez sur cette couche de données, répondez aux questions suivantes (dans votre tête, je ne vais pas venir vérifier) :</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Comment fonctionne ma fonction ?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><p><strong>Quel attribut de ma donnée lit la fonction <code>getStyleCentroid()</code> ?</strong></p></li>
+<li><p><strong>Quelle portion de code sert à calculer le rayon de mon cercle ?</strong></p></li>
+<li><p>En théorie, lorsque l’on cartographie des cercles proportionnels, c’est leur aire (et pas leur rayon) qui doit être proportionnel à la valeur qu’on veut représenter. <strong>Est-ce bien le cas ici ?</strong></p></li>
+</ul>
+</div>
+</div>
+<p>Comme précédemment, vous allez devoir modifier le snippet de code pour rendre la couche un peu plus élégante. Je vous montre mon exemple, essayez de le reproduire le plus fidèlement possible&nbsp;:</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="media/ol_styling_proportional.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Couche de cercles proportionnels dans OpenLayers"></p>
@@ -595,37 +649,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <p>Une fois que c’est terminé, il reste un dernier exercice à faire avec ces cercles proportionnels. Vous aurez compris qu’ici, nos cercles sont proportionnels au nombre de deals qui sont enregistrés dans le pays. <strong>Maintenant, créez une couche de cercles proportionnels en vous basant sur la surface totale couverte par les deals dans chaque pays.</strong></p>
 <p>On arrive sur la fin du TP et vous commencez (j’espère) à bien comprendre comment fonctionne notre application donc je ne vous donne pas d’indices. <strong>Faites juste attention à bien faire varier la taille des cercles petit à petit&nbsp;:</strong> si jamais votre navigateur essaie de dessiner des cercles trop grands, vous avez des chances de faire crasher votre machine (ça m’est <em>peut-être</em> arrivé pendant mes tests et ce serait dommage que ça vous arrive aussi).</p>
-</section>
-<section id="et-maintenant-le-détail-qui-tue" class="level3">
-<h3 class="anchored" data-anchor-id="et-maintenant-le-détail-qui-tue">Et maintenant, le détail qui tue…</h3>
-<p>Quand on développe une application, on essaie d’éviter d’utiliser les <strong>chemins absolus</strong> ou bien d’éviter de les répéter.</p>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Chemins absolus, chemins relatifs
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Si vous ne savez pas ce que sont des <strong>chemins absolus</strong> et <strong>chemins relatifs</strong>, regardez votre terminal. Vous devriez avoir votre nom et le chemin vers votre <code>geonum_docker</code>. Chez moi, ça ressemble à ça&nbsp;:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="ex">marie@pop-os:~/Documents/Cours/GeoNum/Webmapping/geonum_docker$</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>La partie <code>~/Documents/Cours/GeoNum/Webmapping/geonum_docker$</code> est le <strong>chemin absolu</strong> vers mon projet <code>geonum_docker</code>. Si je voulais accéder à <code>app</code>, j’aurais deux choix&nbsp;:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Utliser le chemin absolu</span></span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/Documents/Cours/GeoNum/Webmapping/geonum_docker/app</span>
-<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Utiliser le chemin relatif au répertoire où je me trouve, ici genum_docker</span></span>
-<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ./app</span>
-<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a><span class="co"># ou bien, aussi en relatif</span></span>
-<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> app</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-</div>
-<p>Quand vous avez appelé votre GeoServer, vous avez utilisé une URL qui pointe vers un chemin absolu sur votre ordinateur (<code>localhost</code>). Le problème, <strong>c’est que ce chemin d’accès va changer quand on mettra en ligne notre application</strong> (pas celle-ci, mais celle du projet GeoNum).</p>
-<p>Autrement dit, la personne qui devra mettre en ligne votre application devra d’abord démarrer votre GeoServer, puis retourner copier-coller l’URL et <strong>aller la modifier partout où vous allez l’utiliser dans votre code</strong>. C’est beaucoup trop fastidieux.</p>
-<p>On va donc utiliser une bonne pratique de code qui va aussi régler ce problème&nbsp;: <strong>éviter au maximum de répéter une information qui ne change pas</strong>. Vous allez donc pouvoir créer une variable dans laquelle stocker l’URL de votre GeoServer (la partie que vous collez après <code>url</code> quand vous créez une source).</p>
-<p><em>Je ne vous donne pas la solution ici comme ça faciliterait trop les étapes précédentes, mais j’ai confiance en vous, vous pouvez le faire&nbsp;! Appelez-moi si vous avez un doute ou que ça ne fonctionne pas.</em></p>
 </section>
 <section id="je-suis-en-avance" class="level3">
 <h3 class="anchored" data-anchor-id="je-suis-en-avance">Je suis en avance&nbsp;!</h3>

@@ -21,9 +21,9 @@ format: html
 
 ### Importer une couche depuis mon GeoServer (version WMS)
 
-N’oubliez pas de créer une nouvelle branche git sur laquelle travailler ! Si vous avez un doute sur la méthode, référez-vous à “Développer avec NodeJS et OpenLayers” (Section “Cycle de développement”).
+**Commencez par vérifier que vos containers Docker tournent toujours.** Pour ça, rendez-vous sur <http://localhost:8080/geoserver/> (ou le bon port depuis votre *codespace*) et vérifiez que vous voyez bien l’interface de GeoServer. Sinon, démarrez la stack depuis Docker Desktop ou bien ouvrez un terminal à la racine de votre projet et tapez `docker compose up -d`.
 
-**Ensuite, vérifiez que vos containers Docker tournent toujours.** Pour ça, rendez-vous sur <http://localhost:8080/geoserver/> (ou le bon port depuis votre *codespace*) et vérifiez que vous voyez bien l’interface de GeoServer. Sinon, démarrez la stack depuis Docker Desktop ou bien ouvrez un terminal à la racine de votre projet et tapez `docker compose up -d`.
+**Ensuite, démarrez votre serveur de développement.** Pour rappel, utilisez `cd app` pour vous déplacer dans votre application et démarrez le serveur avec `npm start`.
 
 **On souhaite maintenant ajouter une couche OpenLayers depuis notre GeoServer.**
 
@@ -105,6 +105,38 @@ Une fois que vos couches sont (à nouveau) importées dans votre GeoServer et qu
 
 Pour rappel, vous pouvez ouvrir l’outil de développement de votre navigateur avec la touche `F12` et vous verrez les messages d’erreur dans l’onglet `Console`. C’est eux qui vous diront ce qui ne va pas dans le code.
 
+Voici pour vous guider le code que nous avons vu ensemble pendant le TP précédent (voir diapos) :
+
+```js
+import './style.css';
+import {Map, View} from 'ol';
+import { ImageWMS } from 'ol/source';
+import TileLayer from 'ol/layer/Tile';
+import ImageLayer from 'ol/layer/Image';
+import OSM from 'ol/source/OSM';
+
+const couche_osm = new TileLayer({ source: new OSM() });
+
+const ma_source = new ImageWMS({
+  url: 'https://ahocevar.com/geoserver/wms',
+  params: { 'LAYERS' : 'topp:states' },
+  serverType: 'geoserver',
+});
+
+const ma_couche = new ImageLayer({
+  source: ma_source,
+});
+
+const map = new Map({
+  target: 'map',
+  layers: [ couche_osm, ma_couche ],
+  view: new View({
+    center: [0, 0],
+    zoom: 2
+  })
+});
+```
+
 Au besoin, vous pouvez utiliser une fusée de détresse, mais comme pour les vraies, c’est mieux de les allumer **quand on en a besoin** et pas juste parce qu’on est curieux.
 
 ::: {.callout-important collapse="true"}
@@ -116,7 +148,7 @@ Au besoin, vous pouvez utiliser une fusée de détresse, mais comme pour les vra
 
 - Copiez l’URL qui est dans la barre de votre navigateur
 
-- Supprimez tout ce qui est après le "?" et votre URL devrait se terminer par "wms", par exemple : "[http://localhost:8080/geoserver/land_matrix/wms](http://localhost:8080/geoserver/land_matrix/wms')"
+- Supprimez tout ce qui est avant `/geoserver` après le "?" et votre URL devrait se terminer par "wms", par exemple : "[/geoserver/land_matrix/wms](/geoserver/land_matrix/wms')"
 :::
 
 ::: {.callout-important collapse="true"}
@@ -141,25 +173,27 @@ Vous pensez avoir bien créé votre source `ImageWMS` et votre couche `ImageLaye
 Vérifiez que vous avez bien ajouté votre couche dans la propriété `layers:` de votre objet `map` ! Pour rappel, pour ajouter un élément à un tableau ("*array*") en JavaScript, il faut séparer ces éléments par des virgules.
 :::
 
-Si vous avez atteint cette ligne, bravo ! Ensuite, ajoutez les couches "deals_by_country" et "deals_by_country_centroid" à la carte.
+Si vous avez atteint cette ligne, *bravo* ! Ensuite, ajoutez la couche "deals_by_country" à la carte.
+
+À la fin de cette section, vous devriez voir à la fois les couches "deals" et "deals_by_country" sur votre carte.
 
 ### Importer une couche depuis mon GeoServer (version WFS)
 
-Les images, c’est bien, mais peut-être qu’on voudrait plutôt récupérer les features de notre couche et les styliser directement dans l’application pour ajouter plus d’interaction.
+Les images, c’est bien, mais peut-être qu’on voudrait plutôt récupérer les features de notre couche et les styliser directement dans l’application.
 
-Notre objectif va être d’afficher notre couche `dealsByCountryCentroid` et de la styliser pour afficher des cercles proportionnels. Et vous allez voir que récupérer une couche WFS avec OpenLayers, c’est du gâteau.
+Notre objectif va être d’afficher notre couche `deals_by_country_centroid` et de la styliser pour afficher des cercles proportionnels. Et vous allez voir que récupérer une couche WFS avec OpenLayers, c’est du gâteau.
 
 Je vous donne la structure du code à écrire dans `main.js`. N’oubliez pas que les éléments encadrés par des chevrons `"<un_truc>"` doivent être remplacés par une vraie valeur. Par exemple, si je vous écris `const formation = "<ma_formation>"`, vous devrez mettre dans votre code `const formation = "geonum"`. Facile ! Voilà donc le snippet de base :
 
 ``` javascript
 // N’oubliez pas de mettre un commentaire pour m’expliquer ce que vous faites
-const sourceCentroid = new VectorSource({
+const source_centroid = new VectorSource({
   format: new GeoJSON(),
   url: '<mon_flux_wfs>'
 });
 
-const layerCentroid = new VectorLayer({
-  source: sourceCentroid,
+const layer_centroid = new VectorLayer({
+  source: source_centroid,
 });
 ```
 
@@ -171,7 +205,13 @@ import GeoJSON from 'ol/format/GeoJSON.js';
 import VectorLayer from 'ol/layer/Vector';
 ```
 
-Vous remarquez que vous avons un élément `<mon_flux_wms>` à remplacer. Pour trouver l’URL de ce flux, allez dans votre interface GeoServer, sélectionnez "Prévisualisation de la couche". Cette fois, au lieu de choisir "OpenLayers" (qui nous donne le flux WMS), allez dans la colonne "Tous les formats" et sélectionnez GeoJSON. **Je rappelle qu’on ne travaille plus sur la couche `deals` mais bien sur la couche `dealsByCountryCentroid`.** Il ne vous reste plus qu’à copier l’URL dans votre navigateur : c’est la valeur de `url` dans votre `VectorSource()`.
+Vous remarquez que vous avons un élément `<mon_flux_wms>` à remplacer. Pour trouver l’URL de ce flux, allez dans votre interface GeoServer, sélectionnez "Prévisualisation de la couche". Cette fois, au lieu de choisir "OpenLayers" (qui nous donne le flux WMS), allez dans la colonne "Tous les formats" et sélectionnez GeoJSON. **Je rappelle qu’on ne travaille plus sur la couche `deals` mais bien sur la couche `dealsByCountryCentroid`.** Il ne vous reste plus qu’à copier l’URL dans votre navigateur à partir de `/geoserver` : c’est la valeur de `url` dans votre `VectorSource()`.
+
+Chez moi, ça ressemble à ça :
+
+```js
+'/geoserver/land_matrix/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=land_matrix%3Adeals_by_country_centroid&outputFormat=application%2Fjson&maxFeatures=50'
+```
 
 ::: {.callout-note collapse="true"}
 ## Oups, j’ai oublié de retirer les chevrons "\<" en collant mon url
@@ -213,10 +253,10 @@ D’abord, on importe les éléments de style dont on va avoir besoin :
 import {Circle, Fill, Stroke, Style} from 'ol/style.js';
 ```
 
-On commence par créer un style "pas proportionnel" qu’on stocke dans la constante `styleCentroid`.
+On commence par créer un style "pas proportionnel" qu’on stocke dans la constante `style_centroid`.
 
 ``` javascript
-const styleCentroid = new Style({
+const style_centroid = new Style({
   image: new Circle({
     radius: 40,
     fill: new Fill({ color: 'white' }),
@@ -228,19 +268,19 @@ const styleCentroid = new Style({
 N’oubliez pas d’appeler votre style dans la propriété `style` de votre `VectorLayer` ou bien la couche ne changera pas.
 
 ``` javascript
-const layerCentroid = new VectorLayer({
-  source: sourceCentroid,
-  style: styleCentroid    // On a rajouté cette ligne
+const layer_centroid = new VectorLayer({
+  source: source_centroid,
+  style: style_centroid    // On a rajouté cette ligne
 });
 ```
 
-Attention à l’ordre dans lequel vous ajoutez les éléments dans le code. N’oubliez pas que pour appeler une constante (ou une variable) comme `styleCentroid`, il faut avoir défini celle-ci avant !
+Attention à l’ordre dans lequel vous ajoutez les éléments dans le code. N’oubliez pas que pour appeler une constante (ou une variable) comme `style_centroid`, il faut avoir défini celle-ci avant !
 
 Regardez à quoi ressemble la couche maintenant qu’on lui a donné un style. **C’est moche, hein ?** Et bien c’est à vous de la rendre belle. Modifiez le code pour obtenir quelque chose qui ressemble à ça :
 
 ![](media/ol_styling_circles.png){fig-alt="Couche de cercles oranges sur OpenLayers" fig-align="center"}
 
-Notez que les cercles ne sont pas entièrement opaques. Prenez le temps de vous appliquer, cela vous servira de base pour la suite. **Quand vous avez terminé**, vous pouvez utiliser ce snippet pour afficher des cercles proportionnels.
+Notez que les cercles ne sont pas entièrement opaques. Prenez le temps de vous appliquer, cela vous servira de base pour la suite. **Quand vous avez terminé**, vous pouvez vous inspirer ce snippet pour afficher des cercles proportionnels. Attention à bien conserver votre travail précédent, car si vous copiez-collez simplement ce bout de code, vous aurez de nouveau des cercles moches.
 
 ``` javascript
 function getStyleCentroid(feature) {
@@ -257,7 +297,7 @@ function getStyleCentroid(feature) {
 }
 
 const layerCentroid = new VectorLayer({
-  source: sourceCentroid,
+  source: source_centroid,
   style: getStyleCentroid,
 });
 ```
@@ -270,48 +310,24 @@ Vous noterez que la différence principale ici est qu’on appelle une **fonctio
 
 - on définit notre style comme précédemment, mais au lieu d’être une valeur fixe, notre propriété `radius` prend la valeur de notre rayon
 
-Je suis restée volontairement vague dans ce cas pour ne pas vous souffler toutes les réponses. Comme précédemment, vous allez devoir modifier le snippet de code pour rendre la couche un peu plus élégante. Je vous montre mon exemple, essayez de le reproduire le plus fidèlement possible :
+Je suis restée volontairement vague dans ce cas pour ne pas vous souffler toutes les réponses. Pendant que vous travaillez sur cette couche de données, répondez aux questions suivantes (dans votre tête, je ne vais pas venir vérifier) :
+
+::: {.callout-tip}
+## Comment fonctionne ma fonction ?
+- **Quel attribut de ma donnée lit la fonction `getStyleCentroid()` ?**
+
+- **Quelle portion de code sert à calculer le rayon de mon cercle ?**
+
+- En théorie, lorsque l’on cartographie des cercles proportionnels, c’est leur aire (et pas leur rayon) qui doit être proportionnel à la valeur qu’on veut représenter. **Est-ce bien le cas ici ?**
+:::
+
+Comme précédemment, vous allez devoir modifier le snippet de code pour rendre la couche un peu plus élégante. Je vous montre mon exemple, essayez de le reproduire le plus fidèlement possible :
 
 ![](media/ol_styling_proportional.png){fig-alt="Couche de cercles proportionnels dans OpenLayers" fig-align="center"}
 
 Une fois que c’est terminé, il reste un dernier exercice à faire avec ces cercles proportionnels. Vous aurez compris qu’ici, nos cercles sont proportionnels au nombre de deals qui sont enregistrés dans le pays. **Maintenant, créez une couche de cercles proportionnels en vous basant sur la surface totale couverte par les deals dans chaque pays.**
 
 On arrive sur la fin du TP et vous commencez (j’espère) à bien comprendre comment fonctionne notre application donc je ne vous donne pas d’indices. **Faites juste attention à bien faire varier la taille des cercles petit à petit :** si jamais votre navigateur essaie de dessiner des cercles trop grands, vous avez des chances de faire crasher votre machine (ça m’est *peut-être* arrivé pendant mes tests et ce serait dommage que ça vous arrive aussi).
-
-### Et maintenant, le détail qui tue…
-
-Quand on développe une application, on essaie d’éviter d’utiliser les **chemins absolus** ou bien d’éviter de les répéter.
-
-::: callout-tip
-## Chemins absolus, chemins relatifs
-
-Si vous ne savez pas ce que sont des **chemins absolus** et **chemins relatifs**, regardez votre terminal. Vous devriez avoir votre nom et le chemin vers votre `geonum_docker`. Chez moi, ça ressemble à ça :
-
-``` bash
-marie@pop-os:~/Documents/Cours/GeoNum/Webmapping/geonum_docker$
-```
-
-La partie `~/Documents/Cours/GeoNum/Webmapping/geonum_docker$` est le **chemin absolu** vers mon projet `geonum_docker`. Si je voulais accéder à `app`, j’aurais deux choix :
-
-``` bash
-# Utliser le chemin absolu
-cd ~/Documents/Cours/GeoNum/Webmapping/geonum_docker/app
-
-# Utiliser le chemin relatif au répertoire où je me trouve, ici genum_docker
-cd ./app
-
-# ou bien, aussi en relatif
-cd app
-```
-:::
-
-Quand vous avez appelé votre GeoServer, vous avez utilisé une URL qui pointe vers un chemin absolu sur votre ordinateur (`localhost`). Le problème, **c’est que ce chemin d’accès va changer quand on mettra en ligne notre application** (pas celle-ci, mais celle du projet GeoNum).
-
-Autrement dit, la personne qui devra mettre en ligne votre application devra d’abord démarrer votre GeoServer, puis retourner copier-coller l’URL et **aller la modifier partout où vous allez l’utiliser dans votre code**. C’est beaucoup trop fastidieux.
-
-On va donc utiliser une bonne pratique de code qui va aussi régler ce problème : **éviter au maximum de répéter une information qui ne change pas**. Vous allez donc pouvoir créer une variable dans laquelle stocker l’URL de votre GeoServer (la partie que vous collez après `url` quand vous créez une source).
-
-*Je ne vous donne pas la solution ici comme ça faciliterait trop les étapes précédentes, mais j’ai confiance en vous, vous pouvez le faire ! Appelez-moi si vous avez un doute ou que ça ne fonctionne pas.*
 
 ### Je suis en avance !
 
